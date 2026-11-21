@@ -1,14 +1,11 @@
 .downloads-section {
   --download-card-bg: #181f1b;
   --download-rule: #344339;
-  --download-muted: #a9b7ad;
+  --download-muted: #b0bfb5;
   --download-ink: #cce9d5;
-  --download-tile: #24362a;
-  --download-action: #22432d;
-  --download-action-border: #476f53;
-  --download-action-hover: #2c5538;
-  padding: clamp(62px, 8vw, 100px) 0;
-  background: radial-gradient(ellipse at 50% 12%, #1db95409, transparent 54%), var(--bg);
+  --download-options-bg: #161d19;
+  padding: clamp(48px, 6vw, 72px) 0;
+  background: radial-gradient(ellipse at 50% 0, #1db9540a, transparent 60%), var(--bg);
 }
 
 :root[data-theme="light"] .downloads-section {
@@ -16,134 +13,99 @@
   --download-rule: #ccddd0;
   --download-muted: #4e6857;
   --download-ink: #224e33;
-  --download-tile: #e7f3ea;
-  --download-action: #e4f2e8;
-  --download-action-border: #c0dac7;
-  --download-action-hover: #d3ebda;
+  --download-options-bg: #f0f6f2;
 }
 
-.download-heading { margin-bottom: clamp(30px, 4vw, 50px); }
-.download-heading h2 { font-size: clamp(36px, 5vw, 62px); margin: 16px auto; }
-.download-heading > p:last-child { color: var(--download-muted); }
-.download-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.download-heading { margin-bottom: clamp(26px, 3vw, 36px); }
+.download-heading h2 { max-width: 23ch; font-size: clamp(2rem, 3.6vw, 3rem); margin: 12px auto 16px; }
+.download-heading > p:last-child { color: var(--download-muted); font-size: 1rem; }
+.download-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 
 .download-card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  padding: clamp(18px, 2vw, 24px);
+  padding: clamp(20px, 2vw, 26px) clamp(18px, 2vw, 24px) 12px;
   border: 1px solid var(--download-rule);
   border-radius: 16px;
   background: var(--download-card-bg);
-  box-shadow: 0 12px 30px #10241709;
+  box-shadow: 0 8px 24px #10241706;
   scroll-margin-top: 10px;
 }
 
-.download-card .platform-symbol {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border: 1px solid var(--download-rule);
-  border-radius: 14px;
-  background: var(--download-tile);
-  color: var(--download-ink);
-}
-
-.download-card .platform-icon { position: relative; display: block; width: 26px; height: 26px; }
+.download-platform-heading { display: flex; align-items: center; gap: 13px; }
+.download-card .platform-symbol { display: grid; place-items: center; flex: none; width: 40px; height: 42px; color: var(--download-ink); }
+.download-card .platform-icon { display: block; width: 34px; height: 34px; }
 .download-card .platform-logo { display: block; width: 100%; height: 100%; }
-.download-card .platform-device {
-  position: absolute;
-  right: -10px;
-  bottom: -7px;
-  width: 18px;
-  height: 18px;
-  padding: 2px;
-  border: 1px solid var(--download-rule);
-  border-radius: 5px;
-  background: var(--download-card-bg);
-}
+.download-card h3 { font-size: 1.45rem; letter-spacing: -.03em; }
+.download-requirement { min-height: 2.9em; margin-top: 12px; color: var(--download-muted); font-size: .875rem; line-height: 1.45; }
+.download-actions { margin-top: auto; padding-top: 20px; }
 
-.download-card h3 { font-size: 23px; letter-spacing: -.03em; margin-top: 17px; }
-.download-requirement { color: var(--download-muted); font-size: 13px; margin-top: 5px; }
-.download-actions { margin-top: 19px; }
-
-.download-card .platform-download,
-.download-card .download-file {
+.downloads-section .platform-download,
+.downloads-section .download-file {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  justify-content: center;
   min-height: 48px;
-  padding: 10px 11px;
-  border: 1px solid var(--download-action-border);
+  padding: 10px 12px;
+  border: 1px solid #1db954;
   border-radius: 9px;
-  background: var(--download-action);
-  color: var(--download-ink);
-  font-size: 13px;
+  background: #1db954;
+  color: #05240f;
+  font-size: .875rem;
   font-weight: 650;
   line-height: 1.4;
+  text-align: center;
   transition: background-color .18s, border-color .18s;
 }
 
-.download-card .platform-download:hover,
-.download-card .download-file:hover { background: var(--download-action-hover); border-color: var(--accent); }
-.download-arrow { flex: none; width: 16px; height: 16px; }
-.download-card .platform-release-notes { min-height: 42px; color: var(--download-muted); font-size: 12px; }
+.downloads-section .platform-download:hover { background: #1ed760; border-color: #1ed760; }
+.download-card .platform-release-notes { justify-content: center; min-height: 44px; margin-top: 4px; color: var(--download-muted); font-size: .875rem; }
+.download-card .platform-release-notes svg { display: none; }
 .download-card .platform-release-notes:hover { color: var(--text); }
 
-.download-alternatives { padding-top: 12px; border-top: 1px solid var(--download-rule); }
-.download-direct-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 3px 9px;
-  margin-bottom: 8px;
-  color: var(--download-muted);
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.download-direct-heading small { font-size: inherit; font-weight: 450; font-variant-numeric: tabular-nums; }
-.download-architecture { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 7px; }
-.download-card .download-file {
-  min-height: 44px;
-  padding: 7px 9px;
-  border-color: var(--download-rule);
-  background: transparent;
-  font-size: 12px;
-}
-.download-file .download-arrow { width: 14px; height: 14px; }
+.download-options { margin-top: 22px; border: 1px solid var(--download-rule); border-radius: 12px; background: var(--download-options-bg); }
+.download-options > summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; padding: 15px 22px; list-style: none; cursor: pointer; color: var(--download-ink); font-size: .875rem; font-weight: 600; }
+.download-options > summary::-webkit-details-marker { display: none; }
+.download-options > summary small { display: block; margin-top: 2px; color: var(--download-muted); font-size: .8125rem; font-weight: 400; }
+.download-options > summary:hover { background: #1db95407; border-radius: 12px; }
+.download-chevron { flex: none; width: 20px; height: 20px; transition: transform .18s; }
+.download-options[open] > summary .download-chevron { transform: rotate(180deg); }
+.download-options-content { padding: 22px; border-top: 1px solid var(--download-rule); }
+.download-options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; }
+.download-installer { min-width: 0; }
+.download-direct-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 12px; margin-bottom: 14px; }
+.download-direct-heading h3 { color: var(--text); font-size: 1rem; font-weight: 550; }
+.download-direct-heading small { color: var(--download-muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.download-architecture { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+.downloads-section .download-file { min-height: 44px; border-color: var(--download-rule); background: var(--download-card-bg); color: var(--download-ink); font-weight: 550; }
+.downloads-section .download-file:hover { border-color: var(--accent); background: #1db9540d; }
+.download-installer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 7px; }
 .download-extra,
-.download-card .installation-guide-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 0;
-  background: transparent;
-  color: var(--download-muted);
-  text-align: left;
-  font-size: 12px;
-  line-height: 1.4;
-}
+.downloads-section .installation-guide-toggle { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 0; background: transparent; color: var(--download-muted); font-size: .875rem; line-height: 1.4; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
 .download-extra:hover,
-.download-card .installation-guide-toggle:hover { color: var(--text); }
-.download-card .installation-guide-toggle { text-decoration: underline; text-underline-offset: 3px; }
-.download-extra + .installation-guide-toggle { border-top: 1px solid var(--download-rule); }
-.download-guides .installation-guide:not([hidden]) { margin-top: 16px; }
+.downloads-section .installation-guide-toggle:hover { color: var(--text); }
+.download-guides .installation-guide:not([hidden]) { margin-top: 20px; }
 .download-guides .installation-guide:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.download-fallback, .download-support { margin-top: 18px; text-align: center; color: var(--download-muted); font-size: 12px; }
+.download-fallback { margin-bottom: 18px; color: var(--download-muted); font-size: .875rem; }
+.download-support { margin-top: 20px; text-align: center; color: var(--download-muted); font-size: .875rem; }
 .download-support a { color: var(--download-ink); text-decoration: underline; text-underline-offset: 4px; }
 
 @media (max-width: 1000px) {
   .download-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+@media (max-width: 639px) {
+  .download-options-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .download-installer + .download-installer { border-top: 1px solid var(--download-rule); padding-top: 22px; }
+  .download-options > summary { padding-inline: 18px; }
+  .download-options-content { padding: 18px; }
+}
+
 @media (max-width: 539px) {
   .download-grid { grid-template-columns: minmax(0, 1fr); max-width: 440px; margin-inline: auto; gap: 12px; }
-  .download-card { padding: 20px; }
-  .download-card h3 { margin-top: 13px; }
-  .download-actions { margin-top: 16px; }
+  .download-card { padding: 20px 20px 10px; }
+  .download-requirement { min-height: 0; margin-top: 9px; }
+  .download-actions { padding-top: 18px; }
+  .download-options { max-width: 440px; margin-inline: auto; }
 }

@@ -6,6 +6,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {parseReleaseSummary, helpReleaseURL, newerOrEqual, fetchReleaseSummary, RELEASE_SUMMARY_URL} from '../.test-build/releases/releaseSummary.mjs';
 import {ReleaseNotesLink} from '../.test-build/components/ReleaseNotesLink.mjs';
 import {Downloads} from '../.test-build/components/Downloads.mjs';
+import {PlatformIcon} from '../.test-build/components/PlatformIcon.mjs';
 import {windows32BitDownloadUrl} from '../.test-build/hooks/useDownloads.mjs';
 import {GOOGLE_PLAY_URL, MICROSOFT_STORE_ID, MICROSOFT_STORE_URL, MICROSOFT_STORE_DEEP_LINK} from '../.test-build/appLinks.mjs';
 const snapshot = JSON.parse(await readFile('src/generated/release-summary.json', 'utf8'));
@@ -35,18 +36,13 @@ test('all four platform cards include notes directly after their primary downloa
     assert.match(card, /class="platform-download"[\s\S]*?<\/a><a class="platform-release-notes"/);
     assert.ok(card.includes('para ' + platform));
     assert.match(card, /href="https:\/\/help\.playworship\.app\/#novedades"/);
+    assert.doesNotMatch(card, /download-file|download-direct-heading|installation-guide-toggle|platform-device|\.exe|\.pkg|TestFlight/);
   }
   assert.ok(cards[0].includes(`class="platform-download" href="${MICROSOFT_STORE_URL}"`));
   assert.match(cards[0], /Descargar en <\/span>Microsoft Store/);
-  assert.match(cards[0], /href="[^"]+\.exe" class="download-file">64 bits/);
-  assert.match(cards[0], /Alternativo · v2\.0\.2/);
-  assert.doesNotMatch(cards[0], /32 bits/);
   assert.match(cards[1], /class="platform-download" href="https:\/\/apps\.apple\.com\/us\/app\/playworship\/id6819361132"/);
-  assert.match(cards[1], /href="[^"]+\.pkg" class="download-file"/);
   assert.match(cards[1], /Descargar en <\/span>Mac App Store/);
   assert.match(cards[1], /macOS 12\.0 o posterior/);
-  assert.match(cards[1], /Alternativo · v2\.0\.2/);
-  assert.match(cards[1], /class="download-extra" href="https:\/\/testflight\.apple\.com\/join\/TsUWWH1r"/);
   assert.ok(cards[2].includes(`class="platform-download" href="${GOOGLE_PLAY_URL}"`));
   assert.match(cards[2], /Descargar en <\/span>Google Play/);
   assert.doesNotMatch(cards[2], /\.apk|APK|beta|download-alternatives|v2\.0\.2/i);
@@ -56,6 +52,29 @@ test('all four platform cards include notes directly after their primary downloa
   const app = await readFile('src/App.tsx', 'utf8');
   assert.doesNotMatch(app, /ReleaseHighlights|OrbitShowcase/);
   assert.equal((app.match(/<Downloads \/>/g) || []).length, 1);
+});
+
+test('direct installers, beta and guides stay in one collapsed section outside the store cards', () => {
+  const html = renderToStaticMarkup(React.createElement(Downloads));
+  const options = html.match(/<details class="download-options">[\s\S]*?<\/details>/)[0];
+  assert.equal((html.match(/class="download-options"/g) || []).length, 1);
+  assert.match(options, /<summary>[\s\S]*?Otras opciones de instalación/);
+  assert.doesNotMatch(options, /<details[^>]*\sopen/);
+  assert.equal((options.match(/data-installer=/g) || []).length, 2);
+  assert.match(options, /href="[^"]+\.exe" class="download-file">64 bits/);
+  assert.doesNotMatch(options, /32 bits/);
+  assert.match(options, /href="[^"]+\.pkg" class="download-file"/);
+  assert.match(options, /Alternativo · v2\.0\.2/);
+  assert.match(options, /href="https:\/\/testflight\.apple\.com\/join\/TsUWWH1r"/);
+  assert.equal((options.match(/class="installation-guide-toggle"/g) || []).length, 2);
+  assert.ok(html.indexOf('class="download-options"') > html.lastIndexOf('</article>'));
+});
+
+test('platform badges can be omitted without changing existing device defaults', () => {
+  for (const platform of ['windows', 'macos', 'android', 'ios']) {
+    assert.match(renderToStaticMarkup(React.createElement(PlatformIcon, {platform})), /platform-device/);
+    assert.doesNotMatch(renderToStaticMarkup(React.createElement(PlatformIcon, {platform, device: null})), /platform-device/);
+  }
 });
 
 test('Google Play is the only Android download, including when installer metadata is unavailable', () => {

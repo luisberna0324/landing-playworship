@@ -41,19 +41,27 @@ async function scenario(name) {
     w.fetch=async()=>({ok:available,status:available?200:503,json:async()=>payload});
     w.eval(js); await delay(); await delay();
     const mac=d.querySelector('[data-platform="macos"]');
+    const options=d.querySelector('.download-options');
+    const macInstaller=options.querySelector('[data-installer="macos"]');
+    assert.equal(options.open,false);
+    for (const card of d.querySelectorAll('.download-card')) {
+      assert.equal(card.querySelectorAll('.platform-download').length,1);
+      assert.equal(card.querySelectorAll('.platform-release-notes').length,1);
+      assert.equal(card.querySelectorAll('.download-file, .installation-guide-toggle, .platform-device').length,0);
+    }
     assert.equal(mac.querySelector('.platform-download').href,store);
     assert.match(mac.querySelector('.platform-download').textContent,/Mac App Store/);
     assert.equal(mac.querySelector('.platform-download').target,'_blank');
     assert.equal(mac.querySelector('.platform-download').rel,'noopener noreferrer');
     assert.equal(d.querySelectorAll('#descargas .download-card').length,4);
     assert.match(mac.querySelector('.download-requirement').textContent,/macOS 12.0 o posterior/);
-    const direct=mac.querySelector('a[href$=".pkg"]');
+    const direct=macInstaller.querySelector('a[href$=".pkg"]');
     assert.equal(direct.href,available?manifest.platforms.macos.url:`${bucket}/macos/v2.0.2/playworship-macos-installer-2.0.2.pkg`);
-    assert.equal(mac.querySelector('.download-direct-heading small').textContent,available?'v2.4.2':'Alternativo · v2.0.2');
-    assert.equal(mac.querySelectorAll('a[href="https://testflight.apple.com/join/TsUWWH1r"]').length,1);
+    assert.equal(macInstaller.querySelector('.download-direct-heading small').textContent,available?'v2.4.2':'Alternativo · v2.0.2');
+    assert.equal(macInstaller.querySelectorAll('a[href="https://testflight.apple.com/join/TsUWWH1r"]').length,1);
     assert.equal(d.querySelector('#descargas-ios .platform-download').href,store);
     assert.equal(d.querySelector('#descargas-windows .platform-download').href,microsoftStore);
-    const windowsFiles=[...d.querySelectorAll('#descargas-windows .download-file')].map(link=>link.href);
+    const windowsFiles=[...options.querySelectorAll('[data-installer="windows"] .download-file')].map(link=>link.href);
     const x64=available?manifest.platforms.windows.url:`${bucket}/windows/v2.0.2/playworship-windows-installer-2.0.2-x64.exe`;
     assert.deepEqual(windowsFiles,['current','desktop-only'].includes(name)?[x64,manifest.platforms.windows.x86Url]:[x64]);
     const android = d.querySelector('#descargas-android');
@@ -66,13 +74,17 @@ async function scenario(name) {
     assert.equal(d.querySelectorAll('a[href*=".apk"]').length,0);
     assert.match(d.querySelector('#faq').textContent,/Android está disponible en Google Play/);
     assert.match(d.querySelector('#faq').textContent,/En Android, usa Google Play/);
-    const toggle=mac.querySelector('.installation-guide-toggle');
+    options.open=true;await delay();
+    const toggle=macInstaller.querySelector('.installation-guide-toggle');
     const guide=d.querySelector('#installation-guide-macos');
     toggle.click();await delay();assert.equal(guide.hidden,false);assert.equal(d.activeElement,guide);
     guide.querySelector('button').click();await delay();assert.equal(guide.hidden,true);assert.equal(d.activeElement,toggle);
     toggle.click();await delay();guide.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await delay();assert.equal(guide.hidden,true);
     toggle.click();await delay();toggle.click();await delay();assert.equal(guide.hidden,true);
-    console.log('PASS: ' + name + ' manifest; Store, direct and beta links; Windows architectures; guide focus and dismissal.');
+    toggle.click();await delay();assert.equal(guide.hidden,false);
+    options.open=false;await delay();assert.equal(guide.hidden,true);assert.equal(toggle.getAttribute('aria-expanded'),'false');
+    options.open=true;await delay();assert.equal(guide.hidden,true);
+    console.log('PASS: ' + name + ' manifest; four store-only cards; collapsed desktop installers; Windows architectures; guide focus and reset.');
   } finally {dom.window.close();}
 }
 (async()=>{for (const name of ['current','unavailable','invalid x86','desktop-only']) await scenario(name);})().catch(e=>{console.error(e);process.exitCode=1;});
