@@ -4,7 +4,6 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ProductOverview } from './components/ProductOverview';
 import { ScrollShowcase } from './components/ScrollShowcase';
-import { OrbitShowcase } from './components/OrbitShowcase';
 import { useReveal } from './hooks/useReveal';
 import { Downloads } from './components/Downloads';
 import { Pricing } from './components/Pricing';
@@ -28,7 +27,6 @@ export default function App() {
       <ScrollShowcase />
       <MobileShowcase />
       <ProductOverview />
-      <OrbitShowcase />
       <Downloads />
       <Pricing />
       <Faq />

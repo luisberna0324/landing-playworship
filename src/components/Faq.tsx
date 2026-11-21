@@ -9,7 +9,7 @@ const ITEMS: FaqItem[] = [
     answer: (
       <p>
         Puedes descargarla para <strong>Windows 10 y 11</strong> y <strong>macOS</strong>.
-        También hay una versión para Android. Windows está disponible en Microsoft Store y Mac, iPhone y iPad en App Store. En Mac puedes elegir la tienda, el instalador directo .pkg o la beta de TestFlight. Consulta la sección de
+        Android está disponible en Google Play, Windows en Microsoft Store y Mac, iPhone y iPad en App Store. En Mac puedes elegir la tienda, el instalador directo .pkg o la beta de TestFlight. Consulta la sección de
         descargas para ver la disponibilidad de cada plataforma.
       </p>
     )
@@ -60,7 +60,7 @@ const ITEMS: FaqItem[] = [
       <p>
         Visita la sección de descargas y elige tu plataforma. En Windows, usa Microsoft Store o
         descarga el instalador <code>.exe</code>. En Mac puedes instalarla desde Mac App Store o
-        descargar el archivo <code>.pkg</code>. En iPhone y iPad, usa App Store.
+        descargar el archivo <code>.pkg</code>. En Android, usa Google Play. En iPhone y iPad, usa App Store.
       </p>
     )
   },

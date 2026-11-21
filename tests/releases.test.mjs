@@ -6,7 +6,8 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {parseReleaseSummary, helpReleaseURL, newerOrEqual, fetchReleaseSummary, RELEASE_SUMMARY_URL} from '../.test-build/releases/releaseSummary.mjs';
 import {ReleaseNotesLink} from '../.test-build/components/ReleaseNotesLink.mjs';
 import {Downloads} from '../.test-build/components/Downloads.mjs';
-import {MICROSOFT_STORE_ID, MICROSOFT_STORE_URL, MICROSOFT_STORE_DEEP_LINK} from '../.test-build/appLinks.mjs';
+import {windows32BitDownloadUrl} from '../.test-build/hooks/useDownloads.mjs';
+import {GOOGLE_PLAY_URL, MICROSOFT_STORE_ID, MICROSOFT_STORE_URL, MICROSOFT_STORE_DEEP_LINK} from '../.test-build/appLinks.mjs';
 const snapshot = JSON.parse(await readFile('src/generated/release-summary.json', 'utf8'));
 
 test('release-notes link points to the full help history without duplicating its content', () => {
@@ -26,7 +27,7 @@ test('release-notes link points to the full help history without duplicating its
 
 test('all four platform cards include notes directly after their primary download action', async () => {
   const html = renderToStaticMarkup(React.createElement(Downloads));
-  const cards = html.match(/<article class="download-card[^>]*>[\s\S]*?<\/article>/g);
+  const cards = html.match(/<article[^>]*class="download-card"[^>]*>[\s\S]*?<\/article>/g);
   assert.equal(cards.length, 4);
   for (const [index, card] of cards.entries()) {
     const platform = ['Windows', 'macOS', 'Android', 'iPhone y iPad'][index];
@@ -36,20 +37,42 @@ test('all four platform cards include notes directly after their primary downloa
     assert.match(card, /href="https:\/\/help\.playworship\.app\/#novedades"/);
   }
   assert.ok(cards[0].includes(`class="platform-download" href="${MICROSOFT_STORE_URL}"`));
-  assert.match(cards[0], /Descargar en Microsoft Store/);
-  assert.match(cards[0], /class="platform-beta" href="[^"]+\.exe"/);
-  assert.match(cards[0], /direct-download-version">Enlace alternativo · v2\.0\.2/);
+  assert.match(cards[0], /Descargar en <\/span>Microsoft Store/);
+  assert.match(cards[0], /href="[^"]+\.exe" class="download-file">64 bits/);
+  assert.match(cards[0], /Alternativo · v2\.0\.2/);
+  assert.doesNotMatch(cards[0], /32 bits/);
   assert.match(cards[1], /class="platform-download" href="https:\/\/apps\.apple\.com\/us\/app\/playworship\/id6819361132"/);
-  assert.match(cards[1], /class="platform-beta" href="[^"]+\.pkg"/);
-  assert.match(cards[1], /Descargar en Mac App Store/);
-  assert.match(cards[1], /App Store · macOS 12\.0 o posterior/);
-  assert.match(cards[1], /direct-download-version">Enlace alternativo · v2\.0\.2/);
-  assert.match(cards[1], /class="platform-beta" href="https:\/\/testflight\.apple\.com\/join\/TsUWWH1r"/);
-  assert.match(cards[2], /class="platform-download" href="\/downloads\/playworship-android-beta\.apk"/);
+  assert.match(cards[1], /href="[^"]+\.pkg" class="download-file"/);
+  assert.match(cards[1], /Descargar en <\/span>Mac App Store/);
+  assert.match(cards[1], /macOS 12\.0 o posterior/);
+  assert.match(cards[1], /Alternativo · v2\.0\.2/);
+  assert.match(cards[1], /class="download-extra" href="https:\/\/testflight\.apple\.com\/join\/TsUWWH1r"/);
+  assert.ok(cards[2].includes(`class="platform-download" href="${GOOGLE_PLAY_URL}"`));
+  assert.match(cards[2], /Descargar en <\/span>Google Play/);
+  assert.doesNotMatch(cards[2], /\.apk|APK|beta|download-alternatives|v2\.0\.2/i);
   assert.match(cards[3], /class="platform-download" href="https:\/\/apps\.apple\.com\/us\/app\/playworship\/id6819361132"/);
   assert.equal((html.match(/class="installation-guide-toggle"/g) || []).length, 2);
+  assert.equal((html.match(/class="platform-symbol"/g) || []).length, 4);
   const app = await readFile('src/App.tsx', 'utf8');
-  assert.doesNotMatch(app, /ReleaseHighlights/);
+  assert.doesNotMatch(app, /ReleaseHighlights|OrbitShowcase/);
+  assert.equal((app.match(/<Downloads \/>/g) || []).length, 1);
+});
+
+test('Google Play is the only Android download, including when installer metadata is unavailable', () => {
+  assert.equal(GOOGLE_PLAY_URL, 'https://play.google.com/store/apps/details?id=com.multitracks.playworship');
+  const html = renderToStaticMarkup(React.createElement(Downloads));
+  const android = html.match(/<article[^>]*id="descargas-android"[\s\S]*?<\/article>/)[0];
+  assert.match(android, /target="_blank" rel="noopener noreferrer"/);
+  assert.equal((android.match(/class="platform-download"/g) || []).length, 1);
+  assert.doesNotMatch(html, /\.apk|\bAPK\b/i);
+});
+
+test('the 32-bit Windows option accepts only its version-matched official installer', () => {
+  const url = 'https://storage.googleapis.com/adoracion-studio-installers-20260516-28602/installers/windows/v2.4.2/playworship-windows-installer-2.4.2-x86.exe';
+  assert.equal(windows32BitDownloadUrl('2.4.2', url), url);
+  for (const invalid of [undefined, 42, url.replace('-x86', '-x64'), url.replace('storage.googleapis.com', 'example.com'), url.replace('https:', 'http:')])
+    assert.equal(windows32BitDownloadUrl('2.4.2', invalid), undefined);
+  assert.equal(windows32BitDownloadUrl('2.4.1', url), undefined);
 });
 
 test('the native Microsoft Store link is an explicit Windows-only option', t => {

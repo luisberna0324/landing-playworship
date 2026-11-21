@@ -17,6 +17,7 @@ export function InstallationGuide({ platform, open, onClose }: {
     className="installation-guide"
     aria-labelledby={`${id}-title`}
     hidden={!open}
+    tabIndex={-1}
     onKeyDown={event => {
       if (event.key === 'Escape') {
         event.stopPropagation();

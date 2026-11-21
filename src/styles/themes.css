@@ -19,18 +19,7 @@
 :root[data-theme="light"] .demo-section,:root[data-theme="light"] .pricing{background:#edf4ef;border-color:#d2e0d6}
 :root[data-theme="light"] .demo-figure{background:#fff;border-color:#c2d3c8;box-shadow:0 16px 50px #2148310d}
 :root[data-theme="light"] .demo-figure figcaption{color:#4e6455}
-:root[data-theme="light"] .text-link,:root[data-theme="light"] .download-note a{color:#216b3b}
-:root[data-theme="light"] .orbit-section{background:#f6faf7;border-color:#d2e0d6}
-:root[data-theme="light"] .orbit-track{border-color:#78a88b33}
-:root[data-theme="light"] .orbit-core{background:linear-gradient(145deg,#fff,#e1eee5);border-color:#a9c4b2;box-shadow:0 16px 50px #3454401f,inset 0 1px #fff}
-:root[data-theme="light"] .motion-toggle{border-color:#b8cdbf;color:#3d684b}
-:root[data-theme="light"] .motion-toggle:hover{background:#e4f0e8}
-:root[data-theme="light"] .download-card{background:#fff;border-color:#cbd9ce;box-shadow:0 6px 25px #244a3207}
-:root[data-theme="light"] .platform-symbol{background:linear-gradient(145deg,#f0f8f2,#e1eee6);border-color:#bdd3c4;color:#315f41}
-:root[data-theme="light"] .platform-symbol .platform-device{border-color:#fff;background:#dbece0;color:#315f41}
-:root[data-theme="light"] .download-card small{color:#58705f}
-:root[data-theme="light"] .platform-download{border-color:#d4e1d8;color:#284f35}
-:root[data-theme="light"] .platform-beta{border-color:#e5eee8;color:#276e40}
+:root[data-theme="light"] .text-link{color:#216b3b}
 :root[data-theme="light"] .pill{border-color:#b1cbb9;color:#356346;background:#edf6f0}
 :root[data-theme="light"] .billing-switch{background:#dfece3;border-color:#bbd0c2}
 :root[data-theme="light"] .billing-option{color:#42634d}

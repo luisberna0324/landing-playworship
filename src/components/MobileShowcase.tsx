@@ -1,5 +1,4 @@
 import { ProductionVideo } from './ProductionVideo';
-import { APP_STORE_URL } from '../appLinks';
 import './VideoShowcases.css';
 
 export function MobileShowcase() {
@@ -11,7 +10,7 @@ export function MobileShowcase() {
         <h2 id="mobile-showcase-title">Tu música.<br /><span>También en tus manos.</span></h2>
         <p>Organiza el setlist en vertical. Cambia a la vista horizontal para recorrer la canción y ajustar la mezcla.</p>
         <p className="mobile-availability">Android · iPhone y iPad</p>
-        <div className="mobile-showcase-links"><a className="text-link" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">Descargar en App Store</a><a className="text-link" href="#descargas">Descargar para Android</a></div>
+        <div className="mobile-showcase-links"><a className="text-link" href="#descargas-ios">Descargar para iPhone y iPad</a><a className="text-link" href="#descargas-android">Descargar para Android</a></div>
       </div>
       <figure className="mobile-demo-figure reveal">
         <div className="demo-video-window">
