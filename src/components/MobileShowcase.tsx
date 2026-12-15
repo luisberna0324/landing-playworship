@@ -1,23 +1,19 @@
-import { ProductionVideo } from './ProductionVideo';
+import { ProductCapture } from './ProductCapture';
 import './VideoShowcases.css';
 
 export function MobileShowcase() {
-  const source = '/assets/video/mobileNativo-web.mp4';
   return <section className="mobile-showcase" id="movil" aria-labelledby="mobile-showcase-title">
     <div className="container mobile-showcase-grid">
       <div className="mobile-showcase-copy reveal">
         <p className="eyebrow">PLAYWORSHIP EN MÓVIL</p>
         <h2 id="mobile-showcase-title">Tu música.<br /><span>También en tus manos.</span></h2>
-        <p>Organiza el setlist en vertical. Cambia a la vista horizontal para recorrer la canción y ajustar la mezcla.</p>
-        <p className="mobile-availability">Android · iPhone y iPad</p>
+        <p>Toca el título para cambiar de canción o de setlist. En horizontal puedes seguir la onda y ajustar la mezcla.</p>
+        <p>En Android, iPhone y iPad, abre <strong>⋯ → Letra</strong> en una canción local para <a href="https://help.playworship.app/#letra-acordes">editar el texto y separar versos y coros</a>. En iPhone y iPad también puedes añadir acordes e importar letras en formato ChordPro.</p>
         <div className="mobile-showcase-links"><a className="text-link" href="#descargas-ios">Descargar para iPhone y iPad</a><a className="text-link" href="#descargas-android">Descargar para Android</a></div>
       </div>
-      <figure className="mobile-demo-figure reveal">
-        <div className="demo-video-window">
-          <ProductionVideo key={source} source={source} poster="/assets/video/mobileNativo-web-poster.jpg" id="mobile-production-video" className="mobile-demo-video" width={1280} height={1280} label="Demo móvil de PlayWorship: setlist vertical y mezcla horizontal, sin audio" describedBy="mobile-demo-caption" />
-        </div>
-        <figcaption id="mobile-demo-caption">Demo móvil · Video original completo, sin audio</figcaption>
-      </figure>
+      <ProductCapture name="movil" className="mobile-demo-figure reveal"
+        alt="Vista horizontal de PlayWorship en Android con la onda de la canción encima del mezclador"
+        caption="Mezcla en Android · Vista previa de la 2.5" />
     </div>
   </section>;
 }

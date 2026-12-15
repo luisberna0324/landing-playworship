@@ -1,5 +1,5 @@
 import { InteractiveBackdrop } from './InteractiveBackdrop';
-import { ProductionVideo } from './ProductionVideo';
+import { ProductCapture } from './ProductCapture';
 export function Hero() {
   return <section className="hero hero-with-background" id="top" aria-labelledby="hero-title">
     <InteractiveBackdrop />
@@ -7,17 +7,16 @@ export function Hero() {
       <div className="hero-copy">
         <p className="eyebrow reveal">PLAYWORSHIP · REPRODUCTOR MULTITRACK</p>
         <h1 className="reveal" id="hero-title">Tus multitracks.<br /><span>Tu alabanza, bajo control.</span></h1>
-        <p className="hero-subtitle reveal">Prepara tu setlist, encuentra cada sección y ajusta tu mezcla.<br className="desktop-break" /> Todo en un solo lugar, del ensayo al servicio.</p>
+        <p className="hero-subtitle reveal">Prepara tu setlist, marca las entradas y ajusta cada pista.<br className="desktop-break" /> En vivo, sigue la canción y decide cuándo pasar a la siguiente.</p>
         <div className="hero-actions reveal">
-          <a className="btn-primary" href="#descargas"> Descargar gratis</a>
+          <a className="btn-primary" href="#descargas">Descargar gratis</a>
           <a className="btn-secondary" href="#demo">Explorar la interfaz</a>
         </div>
         <p className="hero-note">Local y sin conexión <span>·</span> Windows, macOS, Android e iOS</p>
       </div>
-      <figure className="hero-visual reveal">
-        <div className="product-window"><ProductionVideo /></div>
-        <figcaption id="hero-demo-caption">Demo de PlayWorship 1.1.4 · Biblioteca, mezcla y Pads · Sin audio</figcaption>
-      </figure>
+      <ProductCapture name="mezclador" className="hero-visual reveal"
+        alt="PlayWorship con los controles de reproducción, la forma de onda y los canales del mezclador"
+        caption="Reproducción en escritorio · Vista previa de la 2.5" clip="transporte" />
     </div>
   </section>;
 }

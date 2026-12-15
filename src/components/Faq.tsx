@@ -5,85 +5,77 @@ interface FaqItem {
 
 const ITEMS: FaqItem[] = [
   {
-    question: '¿En qué sistemas operativos funciona Play Worship?',
-    answer: (
-      <p>
-        Puedes descargarla para <strong>Windows 10 y 11</strong> y <strong>macOS</strong>.
-        Android está disponible en Google Play, Windows en Microsoft Store y Mac, iPhone y iPad en App Store. En Mac puedes elegir la tienda, el instalador directo .pkg o la beta de TestFlight. Consulta la sección de
-        descargas para ver la disponibilidad de cada plataforma.
-      </p>
-    )
+    question: '¿Dónde puedo instalar PlayWorship?',
+    answer: <p>
+      Usa Microsoft Store en Windows 10 y 11 o App Store en Mac, iPhone y iPad.
+      {' '}<a href="#descargas-android">Android está disponible en Google Play</a>. En{' '}
+      <a href="#descargas">Descargas</a>, abre <strong>Otras opciones de instalación</strong>
+      {' '}para ver los instaladores de escritorio y la beta de Mac.
+    </p>
   },
   {
-    question: '¿Necesito internet para usarlo?',
-    answer: (
-      <p>
-        No para usar PlayWorship Local. La biblioteca se carga desde disco y el audio corre en tu
-        dispositivo. Para crear una copia de seguridad y sincronizar con PlayWorship Cloud sí
-        necesitas conexión.
-      </p>
-    )
+    question: '¿Necesito internet para tocar?',
+    answer: <p>
+      Puedes reproducir y mezclar las canciones que ya tienes en el dispositivo sin conexión.
+      Antes del servicio, descarga las pistas que vayas a usar y comprueba que puedes reproducirlas.
+      Para acceder a Mi nube necesitas internet. <a href="https://help.playworship.app/#primeros-pasos">Empezar con PlayWorship</a>.
+    </p>
   },
   {
-    question: '¿Funciona con mi interfaz de audio?',
-    answer: (
-      <p>
-        Sí. Es compatible con interfaces ASIO en Windows y con WASAPI. Puedes enviar el click
-        al IEM del músico y la mezcla al FOH por separado.
-      </p>
-    )
+    question: '¿Cuánto espacio tengo en Mi nube?',
+    answer: <p>
+      Una cuenta gratuita incluye <strong>300 MB</strong>. Si tienes una cuota especial vigente, se aplica
+      el límite asignado a tu cuenta. Abre <strong>Configuración</strong> para verlo junto al espacio usado.
+      Al llenarse la cuota puedes seguir descargando o borrando tus canciones de la nube.
+      {' '}<a href="https://help.playworship.app/#nube-sincronizacion">Administrar el almacenamiento</a>.
+    </p>
   },
   {
-    question: '¿Venden o distribuyen los archivos que guardo en Cloud?',
-    answer: (
-      <p>
-        No. El contenido sigue siendo tuyo: LUJUMA SYSTEM SAS no vende ni distribuye los archivos
-        guardados en Cloud ni los pone a disposición de otros usuarios. Se procesan únicamente
-        para ofrecer el almacenamiento personal, respaldo y sincronización entre tus dispositivos que solicitas. Consulta la{' '}
-        <a href="/legal/privacidad.html">Política de privacidad</a> para más información.
-      </p>
-    )
+    question: '¿Se guarda mi mezcla al cambiar de canción?',
+    answer: <p>
+      Sí. Los volúmenes y los silencios se conservan en tu dispositivo. Para llevar esos ajustes a otro
+      equipo con PlayCloud, publica una versión y aplícala allí. Subir las pistas y publicar una versión
+      de ajustes son acciones distintas. <a href="https://help.playworship.app/#versiones-ajustes">Usar versiones de ajustes</a>.
+    </p>
   },
   {
-    question: '¿PlayWorship tiene costo?',
-    answer: (
-      <p>
-        PlayWorship Local es gratis, incluso para proyectos sin conexión. Solo pagas si eliges
-        PlayWorship Cloud para guardar tu biblioteca en la nube y sincronizarla entre dispositivos.
-        Hay planes de 300 GB y 500 GB con pago mensual o anual.
-      </p>
-    )
+    question: '¿Cómo preparo las secciones para usarlas en el teléfono o la tableta?',
+    answer: <p>
+      Edita las secciones en la aplicación de escritorio y guarda los cambios. En el teléfono o la tableta
+      puedes recorrer las secciones ya guardadas en la canción. <a href="https://help.playworship.app/#secciones-marcadores">Ver la guía de secciones</a>.
+    </p>
   },
   {
-    question: '¿Cómo instalo Play Worship?',
-    answer: (
-      <p>
-        Visita la sección de descargas y elige tu plataforma. En Windows, usa Microsoft Store o
-        descarga el instalador <code>.exe</code>. En Mac puedes instalarla desde Mac App Store o
-        descargar el archivo <code>.pkg</code>. En Android, usa Google Play. En iPhone y iPad, usa App Store.
-      </p>
-    )
+    question: '¿Puedo enviar el clic solo a la banda?',
+    answer: <p>
+      Sí, si tu equipo de audio ofrece salidas independientes. En Configuración, asigna el clic y la guía
+      a la salida de auriculares o monitores. Usa otra para las pistas que van al público.
+      {' '}<a href="https://help.playworship.app/#audio-ruteo">Configurar el ruteo</a>.
+    </p>
   },
   {
-    question: '¿Puedo controlar la aplicación desde el teléfono?',
-    answer: (
-      <p>
-        Sí. Usa PlayWorship en ambos dispositivos, conectados a la misma red local. En
-        Configuración → Control remoto (General en escritorio), elige <strong>Servidor</strong> en el equipo que reproduce
-        el audio y <strong>Cliente</strong> en el teléfono; si aparecen varios servidores, selecciona
-        el tuyo. Puedes controlar reproducción, canciones, mezcla, clic, pads, tono y tempo.
-        El audio sigue saliendo del servidor, sin transmitirse al teléfono.
-      </p>
-    )
+    question: '¿Puedo controlar la reproducción desde mi teléfono?',
+    answer: <p>
+      Conecta ambos dispositivos a la misma red local. En <strong>Control remoto</strong>, elige
+      {' '}<strong>Servidor</strong> en el equipo que reproduce el audio y <strong>Cliente</strong> en el teléfono.
+      Selecciona el servidor y espera a que aparezca <strong>REMOTO</strong>. El audio sigue saliendo del servidor.
+      {' '}<a href="https://help.playworship.app/#control-remoto">Conectar los equipos</a>.
+    </p>
+  },
+  {
+    question: '¿Venden los archivos que guardo en Mi nube?',
+    answer: <p>
+      No. Tus archivos se usan para ofrecerte el almacenamiento, el respaldo y la sincronización que solicitas.
+      Puedes consultar la <a href="/legal/privacidad.html">Política de privacidad</a>.
+    </p>
   },
   {
     question: '¿Cómo reporto un error o sugiero una función?',
-    answer: (
-      <p>
-        El grupo de Telegram es el canal principal. Ahí conversamos con músicos, líderes y
-        técnicos que están usando Play Worship en sus iglesias cada semana.
-      </p>
-    )
+    answer: <p>
+      Si algo falla, sigue la <a href="https://help.playworship.app/#diagnostico">guía de diagnóstico</a>.
+      Para comentarnos un problema o proponer una mejora, escríbenos en{' '}
+      <a href="https://t.me/+T9yAuOWOJiMwMGMx" target="_blank" rel="noopener noreferrer">Telegram</a>.
+    </p>
   }
 ];
 

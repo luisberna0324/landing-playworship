@@ -73,7 +73,7 @@ async function scenario(name) {
     assert.doesNotMatch(d.querySelector('#descargas').textContent,/\bAPK\b/i);
     assert.equal(d.querySelectorAll('a[href*=".apk"]').length,0);
     assert.match(d.querySelector('#faq').textContent,/Android está disponible en Google Play/);
-    assert.match(d.querySelector('#faq').textContent,/En Android, usa Google Play/);
+    assert.match(d.querySelector('#faq a[href="#descargas-android"]').textContent,/Google Play/);
     options.open=true;await delay();
     const toggle=macInstaller.querySelector('.installation-guide-toggle');
     const guide=d.querySelector('#installation-guide-macos');

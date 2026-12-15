@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { CaptureImage } from './ProductCapture';
 
 /** Scroll-linked window fan, using three real PlayWorship product captures. */
 export function ScrollShowcase() {
@@ -30,18 +31,23 @@ export function ScrollShowcase() {
     <div className="container">
       <div className="section-intro reveal"><p className="eyebrow">DEL ENSAYO AL SERVICIO</p><h2 id="workflow-title">Cada canción.<br /><span>A tu manera.</span></h2></div>
       <div className="workflow-grid">
-        <div className="stack-stage" aria-label="Tres vistas reales de PlayWorship: biblioteca, setlists y mezclador">
-          <figure className="stack-window stack-back"><img src="/assets/video/hero-web-poster.jpg" width="1280" height="804" alt="Biblioteca real de PlayWorship con canciones y pistas" loading="lazy" /></figure>
-          <figure className="stack-window stack-middle"><img src="/assets/video/setslistosservicio-web-poster.jpg" width="1280" height="862" alt="Vista real del repertorio de setlists" loading="lazy" /></figure>
-          <figure className="stack-window stack-front"><img src="/assets/captures/hero-demo-waveform-mixer.png" width="1354" height="635" alt="Waveform y mezcla de la demo Luz de esperanza" loading="lazy" /></figure>
+        <div className="stack-stage" aria-label="Biblioteca, setlist y secciones de PlayWorship">
+          <figure className="stack-window stack-back"><CaptureImage name="biblioteca" alt="Biblioteca de canciones" /></figure>
+          <figure className="stack-window stack-middle"><CaptureImage name="setlists" alt="Orden de las canciones del setlist" /></figure>
+          <figure className="stack-window stack-front"><CaptureImage name="secciones" alt="Secciones de una canción en la línea de tiempo" /></figure>
         </div>
         <div className="workflow-copy">
-          <article className="workflow-item reveal"><span className="workflow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 5h13M7 12h13M7 19h13M3 5h.01M3 12h.01M3 19h.01" /></svg></span><div><h3>Prepara tu servicio</h3><p>Organiza tus canciones en setlists y carga tus multitracks desde la biblioteca local.</p></div></article>
-          <article className="workflow-item reveal"><span className="workflow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4" /></svg></span><div><h3>Encuentra cada sección</h3><p>Ubica intro, verso, coro y puente sobre la forma de onda. Acércate al detalle y recorre la canción.</p></div></article>
-          <article className="workflow-item reveal"><span className="workflow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18M12 3v18M19 3v18M2 8h6m1 7h6m1-8h6" /></svg></span><div><h3>Dale lugar a cada pista</h3><p>Ajusta niveles y controla cada canal desde el mezclador. Tu banda y tus multitracks, juntos.</p></div></article>
+          <article className="workflow-item reveal"><span className="workflow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 5h13M7 12h13M7 19h13M3 5h.01M3 12h.01M3 19h.01" /></svg></span><div><h3>Prepara tu servicio</h3><p>Elige varias canciones de la biblioteca y agrégalas al setlist en el orden en que vas a tocarlas.</p></div></article>
+          <article className="workflow-item reveal"><span className="workflow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4" /></svg></span><div><h3>Encuentra cada sección</h3><p>Reconoce versos, coros y puentes en la onda. En el ensayo, repite el pasaje que necesitas practicar.</p></div></article>
+          <article className="workflow-item reveal"><span className="workflow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18M12 3v18M19 3v18M2 8h6m1 7h6m1-8h6" /></svg></span><div><h3>Dale lugar a cada pista</h3><p>Baja la guitarra si la toca alguien de tu equipo o silencia su pista. Al volver a la canción, recuperas la mezcla guardada en tu dispositivo.</p></div></article>
         </div>
       </div>
-      <div className="workflow-notes reveal"><span>Biblioteca local</span><span>Secciones a la vista</span><span>Mezcla por canal</span><span>Tu setlist preparado</span></div>
+      <nav className="workflow-notes reveal" aria-label="Guías para preparar el servicio">
+        <a href="https://help.playworship.app/#importar-canciones">Importar pistas</a>
+        <a href="https://help.playworship.app/#canciones-setlists">Armar el setlist</a>
+        <a href="https://help.playworship.app/#reproduccion">Seguir la canción</a>
+        <a href="https://help.playworship.app/#mezclador-automatizacion">Ajustar la mezcla</a>
+      </nav>
     </div>
   </section>;
 }

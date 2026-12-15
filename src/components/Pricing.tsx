@@ -72,22 +72,23 @@ const PLANS: Plan[] = [
     desc: 'Tu biblioteca y tu música, siempre disponibles en tu equipo.',
     badge: 'Gratis para siempre',
     features: [
-      'Proyectos y biblioteca en tu dispositivo',
+      'Biblioteca y mezcla en tu dispositivo',
       'Reproducción multitrack y herramientas musicales',
-      'Uso sin conexión, sin suscripción'
+      'Uso local sin conexión',
+      '300 MB gratis en Mi nube'
     ]
   },
   {
     name: 'PlayWorship Cloud 300',
     monthly: '5,99',
     annual: '59,99',
-    desc: 'Guarda tu biblioteca personal y mantenla disponible entre tus dispositivos.',
+    desc: 'Lleva tus canciones y versiones de mezcla a otro dispositivo.',
     featured: true,
     badge: '300 GB',
     features: [
       '300 GB de almacenamiento en la nube',
-      'Copia de seguridad de tu biblioteca',
-      'Sincronización entre dispositivos',
+      'Canciones disponibles para descargar en tus dispositivos',
+      'Historial de versiones de ajustes',
       'Todas las funciones de PlayWorship Local'
     ],
     cloudPlan: 'cloud300'
@@ -96,12 +97,12 @@ const PLANS: Plan[] = [
     name: 'PlayWorship Cloud 500',
     monthly: '8,99',
     annual: '89,99',
-    desc: 'Más espacio para tu biblioteca personal, sin dejar tu música atrás.',
+    desc: 'Más espacio para guardar tus proyectos con todas sus pistas.',
     badge: '500 GB',
     features: [
       '500 GB de almacenamiento en la nube',
-      'Copia de seguridad de tu biblioteca',
-      'Sincronización entre dispositivos',
+      'Canciones disponibles para descargar en tus dispositivos',
+      'Historial de versiones de ajustes',
       'Todas las funciones de PlayWorship Local'
     ],
     cloudPlan: 'cloud500'
@@ -212,10 +213,10 @@ export function Pricing() {
     <section className="pricing" id="precios" aria-labelledby="pricing-title">
       <div className="container">
         <div className="pricing-header reveal">
-          <h2 id="pricing-title" className="section-heading">PlayWorship es gratis. La nube es opcional.</h2>
+          <h2 id="pricing-title" className="section-heading">Empieza gratis con 300 MB en Mi nube.</h2>
           <p className="section-sub">
-            Usa PlayWorship local sin costo y sin conexión. Paga solo si quieres guardar tu biblioteca
-            en la nube y sincronizarla entre tus dispositivos.
+            Usa la biblioteca local sin conexión. Con una cuenta gratuita puedes subir tus canciones a Mi nube.
+            PlayCloud añade más espacio y <a href="https://help.playworship.app/#versiones-ajustes">versiones de ajustes</a> para tus canciones.
           </p>
           {SANDBOX_PREVIEW && <p className="sandbox-label">Paddle Sandbox · Sin cargos reales</p>}
           <div className="billing-switch" role="group" aria-label="Frecuencia de cobro">

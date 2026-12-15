@@ -6,11 +6,9 @@ const built = spawnSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run'
   stdio: 'inherit', env: { ...process.env, VITE_REVIEW_PREVIEW: 'true' },
 });
 if (built.status !== 0) process.exit(built.status || 1);
-// Keep a full repository checkout reproducible without shipping unused legacy movies or APKs.
-// Source assets and the normal production build are preserved.
-const reviewVideos = new Set(['hero-web.mp4', 'mobileNativo-web.mp4', 'setslistosservicio-web.mp4', 'secciones-web.mp4', 'salidasseparadas-web.mp4']);
+// Demonstrations ship alongside the current screenshots in assets/captures.
 for (const name of await readdir('dist/assets/video')) {
-  if (name.endsWith('.mp4') && !reviewVideos.has(name)) await rm(`dist/assets/video/${name}`);
+  if (name.endsWith('.mp4')) await rm(`dist/assets/video/${name}`);
 }
 await rm('dist/assets/gif', { recursive: true, force: true });
 await rm('dist/downloads', { recursive: true, force: true });

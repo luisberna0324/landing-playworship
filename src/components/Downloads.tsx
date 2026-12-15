@@ -94,7 +94,7 @@ export function Downloads() {
           </div>
         </div>
       </details>
-      <p className="download-support">¿Necesitas ayuda para instalar? <a href="https://help.playworship.app">Visita el centro de ayuda</a>.</p>
+      <p className="download-support">¿Ya instalaste la app? <a href="https://help.playworship.app/#primeros-pasos">Sigue la guía de primeros pasos</a>.</p>
     </div>
   </section>;
 }

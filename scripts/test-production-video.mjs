@@ -71,7 +71,7 @@ function fixture({ reduced = false, hidden = false, noObserver = false, top = 15
   vm.runInContext(playbackCode, context);
   const fallbacks = [];
   const control = context.exports.attachProductionVideo(video, {
-    source: '/assets/video/hero-web.mp4', onFallbackChange: value => fallbacks.push(value),
+    source: '/assets/captures/transporte.mp4', onFallbackChange: value => fallbacks.push(value),
   });
   return {
     doc, win, video, media, observers, control, deferred, fallbacks, frames,
@@ -83,7 +83,7 @@ function fixture({ reduced = false, hidden = false, noObserver = false, top = 15
     playCalls: () => playCalls, loadCalls: () => loadCalls,
     fallback: () => fallbacks.at(-1),
     reattach: () => context.exports.attachProductionVideo(video, {
-      source: '/assets/video/hero-web.mp4', onFallbackChange: value => fallbacks.push(value),
+      source: '/assets/captures/transporte.mp4', onFallbackChange: value => fallbacks.push(value),
     }),
   };
 }
@@ -99,7 +99,7 @@ test('render preserves exact poster, native controls, inline playback, and defer
   assert.match(html, /muted=""/);
   assert.match(html, /playsinline=""/);
   assert.match(html, /preload="none"/);
-  assert.match(html, /poster="\/assets\/video\/hero-web-poster.jpg"/);
+  assert.match(html, /poster="\/assets\/captures\/mezclador\.webp"/);
   assert.match(html, /aria-describedby="hero-demo-caption"/);
   assert.doesNotMatch(html, /<video[^>]*\ssrc=/);
   assert.doesNotMatch(html, /\sloop=/);
@@ -136,7 +136,7 @@ test('source waits until near view; autoplay starts only when actually visible',
   assert.equal(page.video.muted, true);
   assert.equal(page.video.defaultMuted, true);
   page.near(true);
-  assert.equal(page.video.src, '/assets/video/hero-web.mp4');
+  assert.equal(page.video.src, '/assets/captures/transporte.mp4');
   assert.equal(page.video.preload, 'metadata');
   assert.equal(page.playCalls(), 0);
   page.visible(true);

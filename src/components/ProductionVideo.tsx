@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { attachProductionVideo } from './productionVideoPlayback';
 
-const SOURCE = '/assets/video/hero-web.mp4';
+const SOURCE = '/assets/captures/transporte.mp4';
 
 type ProductionVideoProps = {
   source?: string;
@@ -16,11 +16,11 @@ type ProductionVideoProps = {
 
 export function ProductionVideo({
   source = SOURCE,
-  poster = '/assets/video/hero-web-poster.jpg',
+  poster = '/assets/captures/mezclador.webp',
   id = 'hero-production-video',
   width = 1280,
-  height = 804,
-  label = 'Demo de PlayWorship con biblioteca, mezclador y Pads, sin audio',
+  height = 720,
+  label = 'Reproducción de una canción en PlayWorship, sin audio',
   describedBy = 'hero-demo-caption',
   className = 'hero-demo-video',
 }: ProductionVideoProps = {}) {

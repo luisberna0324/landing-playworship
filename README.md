@@ -5,11 +5,11 @@ que la versión vanilla; cada sección es ahora un componente React.
 
 ## Stack
 
-El selector de descargas consulta el manifiesto público
+Las tarjetas principales enlazan con las tiendas. Para los instaladores alternativos de escritorio, la landing consulta el manifiesto público
 `https://storage.googleapis.com/adoracion-studio-installers-20260516-28602/installers/latest.json`
 al cargar la página. El CI de la app lo actualiza tras publicar los instaladores
-firmados. Si el manifiesto no responde, la landing conserva los enlaces actuales
-y muestra la APK Android local como beta. En desarrollo, Vite sirve el manifiesto
+firmados. Si el manifiesto no responde, las tiendas siguen disponibles y los instaladores
+alternativos se identifican con su versión de respaldo. En desarrollo, Vite sirve el manifiesto
 por `/api/downloads/latest.json` para que funcione desde la LAN.
 
 - **Vite 5** — bundler / dev server
@@ -42,9 +42,10 @@ landing-playworship/
     │   ├── Hero.tsx           # hero con CTA + dropdown + mockup
     │   ├── Aurora.tsx         # wrapper React del shader WebGL
     │   ├── Cinemagraph.tsx
-    │   ├── MobileApp.tsx      # video de la app móvil nativa
-    │   ├── TaskModule.tsx     # tabs verticales (biblioteca, secciones, etc.)
-    │   ├── BestPractices.tsx  # filas alternadas con mockups
+    │   ├── MobileShowcase.tsx # captura de Android y enlaces a las tiendas
+    │   ├── ProductCapture.tsx # capturas ampliables y grabaciones opcionales
+    │   ├── ScrollShowcase.tsx # biblioteca, setlist y secciones
+    │   ├── ProductOverview.tsx # funciones con enlaces directos a las guías
     │   ├── Pricing.tsx        # planes + checkout overlay de Paddle
     │   ├── Faq.tsx            # accordion nativo <details>
     │   ├── CtaFinal.tsx
@@ -117,7 +118,13 @@ entrada antes de reemplazarlo. El comando de sincronizacion no despliega sitios
 ni ejecuta suites. Activar el feed y publicar los sitios son pasos separados;
 ejecutar estas pruebas no hace ninguna de esas publicaciones.
 
-## Videos para la landing
+## Capturas y videos de la landing
+
+La portada, el abanico, la vista móvil y las pestañas usan capturas de la aplicación
+en `public/assets/captures/`. Para renovarlas, usa canciones de demostración sin
+datos personales. Comprueba las dimensiones en `ProductCapture.tsx`, los textos
+alternativos y la imagen de redes de `index.html`. Los enlaces a guías utilizan
+los identificadores de artículo de `playworship-help/src/content.ts`.
 
 Para las demostraciones de la app usamos MP4 en lugar de GIF: mantiene el texto
 nítido y descarga mucho menos. El preset está en `scripts/encode-demo-video.sh`:
@@ -125,10 +132,10 @@ H.264, 24 fps, ancho máximo de 1280 px sin ampliar el original, CRF 20,
 `preset slow`, `yuv420p`, `faststart` y sin audio. También genera un JPG de
 poster, tomado a los 3 segundos (o a mitad de los videos más cortos).
 
-Los videos de la página usan `LazyVideo`: primero muestran el póster, cargan el
-MP4 al acercarse al viewport y se pausan al salir. El hero usa `hero-web.mp4`
-en lugar del original de 85 MB. Firebase Hosting ya sirve estos recursos mediante
-su CDN; `firebase.json` excluye los MP4 originales que la página no utiliza.
+«Ver demostración» abre las grabaciones sin audio de la vista previa de la 2.5.
+La portada usa `transporte.mp4`, Setlists usa `navegacion.mp4` y Secciones usa
+`edicion.mp4`. Los tres archivos se sirven desde `public/assets/captures/` a 1280 × 720.
+El diálogo monta `ProductionVideo` solo bajo demanda y lo desmonta al cerrar.
 
 ```bash
 bash scripts/encode-demo-video.sh public/assets/video/mi-demo.mp4
@@ -137,8 +144,7 @@ bash scripts/encode-demo-video.sh public/assets/video/mi-demo.mp4
 
 Se puede indicar una ruta de salida como segundo argumento. El script requiere
 `ffmpeg` y `ffprobe` y no sobrescribe archivos existentes. Al añadir un video a
-una sección, usar el MP4 optimizado en un `<video muted loop playsInline>` y el
-JPG como `poster`.
+una sección, usar el MP4 optimizado en `ProductionVideo` y el JPG como `poster`.
 
 ## Notas de la migración
 
