@@ -5,15 +5,15 @@ import './VideoShowcases.css';
 const DEMOS = [
   {
     id: 'setlists', tab: 'Setlists', guide: 'canciones-setlists', link: 'Preparar un setlist',
-    title: 'Decide cómo termina cada canción.',
-    description: 'Abre los tres puntos de la canción. Puedes detenerte al final, pasar a la siguiente o enlazar ambas canciones con un fundido cuando sean compatibles.',
-    caption: 'Canciones del setlist', alt: 'Lista de canciones en el orden del servicio junto al reproductor',
+    title: 'Enlaza tus canciones.',
+    description: 'Ordena las canciones y elige qué ocurre al terminar cada una. Puedes detener la reproducción, pasar a la siguiente o hacer un fundido entre pistas compatibles.',
+    caption: 'Canciones del setlist', alt: 'Lista de canciones en orden de reproducción junto al reproductor',
     clip: 'navegacion',
   },
   {
     id: 'secciones', tab: 'Secciones', guide: 'secciones-marcadores', link: 'Editar las secciones',
-    title: 'Reconoce cada entrada en la onda.',
-    description: 'En el escritorio, marca los versos, los coros y los conteos. Si tienes una pista de guía y aparece «Detectar secciones», escucha las sugerencias antes de confirmarlas.',
+    title: 'Anticipa cada entrada.',
+    description: 'Marca versos, coros y conteos en el escritorio. Con una pista de guía compatible, usa «Detectar secciones» y escucha las sugerencias antes de confirmarlas.',
     caption: 'Secciones en escritorio', alt: 'Secciones delimitadas por colores en la forma de onda, encima del mezclador',
     clip: 'edicion',
   },
@@ -26,8 +26,8 @@ const DEMOS = [
   },
   {
     id: 'ruteo', tab: 'Ruteo', guide: 'audio-ruteo', link: 'Configurar las salidas',
-    title: 'Elige las salidas de cada instrumento.',
-    description: 'En Ruteo, elige mono o estéreo y el canal de salida de cada tipo de pista. Si tu interfaz tiene salidas independientes, reserva una para el clic de la banda.',
+    title: 'Separa el clic de la música.',
+    description: 'Si tu interfaz tiene salidas independientes, envía el clic y la guía a los audífonos de la banda. El público escuchará solo las pistas que elijas.',
     caption: 'Configuración de salidas', alt: 'Pantalla de Ruteo con Click en mono por el canal 1 y Cues por el canal 2',
     clip: null,
   },
@@ -40,10 +40,9 @@ export function ProductOverview() {
 
   return <section className="demo-section feature-demos" id="demo" aria-labelledby="demo-title">
     <div className="container">
-      <div className="section-intro reveal">
-        <p className="eyebrow">EXPLORA LA INTERFAZ</p>
-        <h2 id="demo-title">Del primer setlist<br /><span>al último detalle.</span></h2>
-        <p>Estas capturas muestran una vista previa de PlayWorship 2.5. Las funciones disponibles pueden variar según tu versión y plataforma.</p>
+      <div className="section-intro">
+        <p className="eyebrow">Funciones</p>
+        <h2 id="demo-title">Del ensayo al escenario</h2>
       </div>
       <div className="demo-tabs" role="tablist" aria-label="Funciones de PlayWorship" onKeyDown={event => {
         const next = event.key === 'ArrowRight' ? (selected + 1) % DEMOS.length : event.key === 'ArrowLeft' ? (selected + DEMOS.length - 1) % DEMOS.length : event.key === 'Home' ? 0 : event.key === 'End' ? DEMOS.length - 1 : null;

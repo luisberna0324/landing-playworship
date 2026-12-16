@@ -36,7 +36,7 @@ function loadPaddle(): Promise<PaddleCheckout> {
       script.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
       script.async = true;
       script.onload = () => window.Paddle ? resolve(window.Paddle) : reject(new Error('Paddle no está disponible.'));
-      script.onerror = () => reject(new Error('No se pudo cargar Paddle. Revisá tu conexión.'));
+      script.onerror = () => reject(new Error('No se pudo cargar Paddle. Revisa tu conexión.'));
       document.head.appendChild(script);
     }).catch((error: unknown) => { paddleScript = null; throw error; });
   }
@@ -135,7 +135,7 @@ function PlanCta({ plan, busy, onCheckout }: { plan: Plan; busy: boolean; onChec
   }
 
   return <button className="plan-btn plan-btn-main" type="button" disabled={busy} onClick={() => onCheckout(plan)}>
-    {busy ? 'Abriendo checkout…' : SANDBOX_PREVIEW ? 'Probar Cloud (Sandbox)' : 'Contratar Cloud'}
+    {busy ? 'Abriendo checkout…' : SANDBOX_PREVIEW ? 'Probar Cloud (Sandbox)' : `Contratar Cloud ${plan.badge}`}
   </button>;
 }
 
@@ -212,13 +212,16 @@ export function Pricing() {
   return (
     <section className="pricing" id="precios" aria-labelledby="pricing-title">
       <div className="container">
-        <div className="pricing-header reveal">
-          <h2 id="pricing-title" className="section-heading">Empieza gratis con 300 MB en Mi nube.</h2>
+        <div className="pricing-header">
+          <p className="eyebrow">Planes y precios</p>
+          <h2 id="pricing-title" className="section-heading">Elige el espacio para tu música</h2>
           <p className="section-sub">
-            Usa la biblioteca local sin conexión. Con una cuenta gratuita puedes subir tus canciones a Mi nube.
-            PlayCloud añade más espacio y <a href="https://help.playworship.app/#versiones-ajustes">versiones de ajustes</a> para tus canciones.
+            Toca gratis sin conexión. Al crear una cuenta recibes 300 MB en Mi nube.
+            Con PlayCloud puedes guardar más canciones y llevar tus <a href="https://help.playworship.app/#versiones-ajustes">versiones de ajustes</a> a otros dispositivos.
           </p>
           {SANDBOX_PREVIEW && <p className="sandbox-label">Paddle Sandbox · Sin cargos reales</p>}
+        </div>
+        <div className="billing-controls">
           <div className="billing-switch" role="group" aria-label="Frecuencia de cobro">
             <button
               className={`billing-option${billing === 'monthly' ? ' is-active' : ''}`}
@@ -239,9 +242,9 @@ export function Pricing() {
         </div>
         <div className="pricing-grid" aria-busy={Boolean(busyPlan)}>
           {PLANS.map((plan) => (
-            <div key={plan.name} className={`plan-card reveal${plan.featured ? ' featured' : ''}`}>
+            <div key={plan.name} className={`plan-card${plan.featured ? ' featured' : ''}`}>
               {plan.badge ? <div className="plan-badge">{plan.badge}</div> : null}
-              <div className="plan-name">{plan.name}</div>
+              <h3 className="plan-name">{plan.name}</h3>
               <PlanPrice plan={plan} billing={billing} />
               <div className="plan-desc">{plan.desc}</div>
               <ul className="plan-features">
@@ -253,7 +256,7 @@ export function Pricing() {
             </div>
           ))}
         </div>
-        <p className="pricing-note">{REVIEW_PREVIEW ? 'Los planes Cloud son opcionales. Importes en USD. Revisa el total y los impuestos aplicables en Paddle antes de confirmar.' : 'Los planes Cloud son opcionales. Precios base en USD; Paddle calcula los impuestos aplicables antes de confirmar el pago.'} <a href="/precios.html">Ver todos los precios y condiciones</a>.</p>
+        <p className="pricing-note">{REVIEW_PREVIEW ? 'Los planes Cloud son opcionales. Importes en USD. Revisa el total y los impuestos aplicables en Paddle antes de confirmar.' : 'Los planes Cloud son opcionales. Precios base en USD. Paddle calcula los impuestos aplicables antes de confirmar el pago.'} <a href="/precios.html">Ver todos los precios y condiciones</a>.</p>
         {error && <p className="pricing-checkout-error" role="alert">{error}</p>}
         {(SANDBOX_PREVIEW || sandboxNotice) && (
           <p className="pricing-checkout-warning" role="status">

@@ -17,7 +17,7 @@ const ITEMS: FaqItem[] = [
     question: '¿Necesito internet para tocar?',
     answer: <p>
       Puedes reproducir y mezclar las canciones que ya tienes en el dispositivo sin conexión.
-      Antes del servicio, descarga las pistas que vayas a usar y comprueba que puedes reproducirlas.
+      Antes de tocar, descarga las pistas que vayas a usar y comprueba que puedes reproducirlas.
       Para acceder a Mi nube necesitas internet. <a href="https://help.playworship.app/#primeros-pasos">Empezar con PlayWorship</a>.
     </p>
   },
@@ -83,9 +83,11 @@ export function Faq() {
   return (
     <section className="faq" id="faq" aria-labelledby="faq-title">
       <div className="container">
-        <h2 id="faq-title" className="section-heading">
-          Preguntas frecuentes
-        </h2>
+        <div className="faq-intro">
+          <p className="eyebrow">Ayuda</p>
+          <h2 id="faq-title">Preguntas frecuentes</h2>
+          <a className="text-link" href="https://help.playworship.app">Explorar todas las guías <span aria-hidden="true">↗</span></a>
+        </div>
         <div className="faq-list">
           {ITEMS.map((item) => (
             <details key={item.question} className="faq-item">

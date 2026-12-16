@@ -1,8 +1,8 @@
 import { BrandLogo } from './BrandLogo';
 export function Footer() {
   return <footer className="site-footer"><div className="container">
-    <div className="footer-top"><div className="footer-brand-col"><a href="#top" aria-label="Play Worship, volver al inicio"><BrandLogo /></a><p>Multitracks para tu equipo de alabanza.<br />Construido en comunidad.</p></div>
-      <div className="footer-col"><h3>Producto</h3><a href="#producto">Funciones</a><a href="#descargas">Descargas</a><a href="/precios.html">Precios</a></div>
+    <div className="footer-top"><div className="footer-brand-col"><a href="#top" aria-label="Play Worship, volver al inicio"><BrandLogo /></a><p>Multitracks para músicos, bandas y equipos de alabanza.</p></div>
+      <div className="footer-col"><h3>Producto</h3><a href="#producto">Primeros pasos</a><a href="#demo">Funciones</a><a href="#precios">Planes</a><a href="#descargas">Descargas</a><a href="/precios.html">Precios</a></div>
       <div className="footer-col">
         <h3>Estamos cerca</h3>
         <a href="https://help.playworship.app">Centro de ayuda</a>
@@ -14,6 +14,6 @@ export function Footer() {
       </div>
       <div className="footer-col"><h3>Legal</h3><a href="/legal/terminos.html">Términos</a><a href="/legal/privacidad.html">Privacidad</a><a href="/legal/reembolsos.html">Reembolsos</a><a href="/legal/copyright.html">Copyright</a></div>
     </div>
-    <div className="footer-bottom"><span>© 2026 PlayWorship</span><span>Windows · macOS · Android · iPhone y iPad</span><span>Hecho para la iglesia latinoamericana</span></div>
+    <div className="footer-bottom"><span>© 2026 PlayWorship</span><span>Windows · macOS · Android · iPhone y iPad</span><span>Hecho para la comunidad de alabanza</span></div>
   </div></footer>;
 }

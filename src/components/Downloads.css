@@ -17,7 +17,7 @@
 }
 
 .download-heading { margin-bottom: clamp(26px, 3vw, 36px); }
-.download-heading h2 { max-width: 23ch; font-size: clamp(2rem, 3.6vw, 3rem); margin: 12px auto 16px; }
+.download-heading h2 { max-width: 28ch; font-size: clamp(2rem, 3.6vw, 3rem); margin: 12px auto 16px; }
 .download-heading > p:last-child { color: var(--download-muted); font-size: 1rem; }
 .download-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 
@@ -48,9 +48,9 @@
   justify-content: center;
   min-height: 48px;
   padding: 10px 12px;
-  border: 1px solid #1db954;
+  border: 1px solid var(--accent);
   border-radius: 9px;
-  background: #1db954;
+  background: var(--accent);
   color: #05240f;
   font-size: .875rem;
   font-weight: 650;
@@ -76,7 +76,6 @@
 .download-installer { min-width: 0; }
 .download-direct-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 12px; margin-bottom: 14px; }
 .download-direct-heading h3 { color: var(--text); font-size: 1rem; font-weight: 550; }
-.download-direct-heading small { color: var(--download-muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
 .download-architecture { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
 .downloads-section .download-file { min-height: 44px; border-color: var(--download-rule); background: var(--download-card-bg); color: var(--download-ink); font-weight: 550; }
 .downloads-section .download-file:hover { border-color: var(--accent); background: #1db9540d; }
@@ -102,7 +101,18 @@
   .download-options-content { padding: 18px; }
 }
 
-@media (max-width: 539px) {
+@media (min-width: 370px) and (max-width: 539px) {
+  .download-grid { gap: 10px; }
+  .download-card { padding: 16px 10px 4px; border-radius: 12px; }
+  .download-card h3 { font-size: 1.1rem; }
+  .download-platform-heading { gap: 7px; }
+  .download-card .platform-symbol, .download-card .platform-icon { width: 24px; height: 26px; }
+  .download-requirement { font-size: .8rem; min-height: 3em; margin-top: 10px; }
+  .download-actions { padding-top: 12px; }
+  .downloads-section .platform-download { padding: 8px 3px; font-size: .81rem; }
+  .download-card .platform-release-notes { font-size: .79rem; }
+}
+@media (max-width: 369px) {
   .download-grid { grid-template-columns: minmax(0, 1fr); max-width: 440px; margin-inline: auto; gap: 12px; }
   .download-card { padding: 20px 20px 10px; }
   .download-requirement { min-height: 0; margin-top: 9px; }

@@ -44,7 +44,20 @@
   }
   function mount() {
     var style = document.createElement('style');
-    style.textContent = '#pw-consent{position:fixed;z-index:10000;bottom:16px;left:16px;right:16px;max-width:620px;padding:20px;background:#202725;color:#fff;border:1px solid #60726a;border-radius:16px;box-shadow:0 8px 32px #0005;font:14px/1.5 system-ui,sans-serif;box-sizing:border-box}#pw-consent[hidden]{display:none}#pw-consent p{margin:0 0 14px}#pw-consent a{color:#a0efbd;text-decoration:underline}#pw-consent strong{font-size:16px}#pw-consent-actions{display:flex;gap:10px;flex-wrap:wrap}#pw-consent button,#pw-privacy-settings{font:inherit;cursor:pointer;border:1px solid #9cad9f;border-radius:9px;padding:10px 14px;background:#202725;color:#fff}#pw-consent button{flex:1;min-width:170px}#pw-consent button:focus-visible,#pw-privacy-settings:focus-visible{outline:3px solid #5aee92;outline-offset:3px}#pw-consent button:disabled{opacity:.6;cursor:default}#pw-privacy-settings{position:fixed;z-index:9999;bottom:12px;left:12px;font:12px system-ui,sans-serif;padding:7px 11px}';
+    style.textContent = [
+      '#pw-consent{position:fixed;z-index:10000;bottom:12px;left:12px;right:12px;max-width:540px;max-height:calc(100% - 24px);overflow:auto;padding:16px;background:#202725;color:#fff;border:1px solid #60726a;border-radius:16px;box-shadow:0 8px 32px #0005;font:14px/1.45 system-ui,sans-serif;box-sizing:border-box}',
+      '#pw-consent[hidden],#pw-privacy-settings[hidden]{display:none}',
+      '#pw-consent p{color:inherit;margin:0 0 10px;font-size:inherit;line-height:inherit}',
+      '#pw-consent a{color:#a0efbd;text-decoration:underline}',
+      '#pw-consent strong{font-size:16px;color:inherit}',
+      '#pw-consent-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}',
+      '#pw-consent button{font:inherit;line-height:1.25;cursor:pointer;border:1px solid #9cad9f;border-radius:9px;min-height:44px;padding:7px;background:#202725;color:#fff}',
+      '#pw-consent button:hover{background:#313b37}',
+      '#pw-consent button:focus-visible,#pw-privacy-settings:focus-visible{outline:3px solid #239955;outline-offset:3px}',
+      '#pw-consent button:disabled{opacity:.6;cursor:default}',
+      '#pw-privacy-settings{display:block;position:static;margin:0 auto 14px;min-height:44px;padding:8px 14px;background:transparent;color:inherit;cursor:pointer;font:14px system-ui,sans-serif;border:0;text-decoration:underline;text-underline-offset:3px}',
+      '@media(max-width:480px){#pw-consent{font-size:13px;padding:13px}#pw-consent p{margin-bottom:7px}}'
+    ].join('');
     document.head.appendChild(style);
     var panel = document.createElement('section');
     panel.id = 'pw-consent';
@@ -54,7 +67,7 @@
     title.textContent = 'Usamos cookies';
     heading.appendChild(title);
     var text = document.createElement('p');
-    text.textContent = 'Utilizamos cookies para analizar las visitas y mejorar tu experiencia en PlayWorship. Puedes aceptar o rechazar las cookies opcionales. Más información en nuestra ';
+    text.textContent = 'Puedes aceptar o rechazar las cookies opcionales que usamos para analizar las visitas. Consulta nuestra ';
     var link = document.createElement('a');
     link.href = '/legal/privacidad.html';
     link.textContent = 'Política de privacidad';
@@ -78,10 +91,18 @@
     settings.type = 'button';
     settings.textContent = 'Configurar cookies';
     settings.setAttribute('aria-controls', panel.id);
-    function close(value) { update(value); panel.hidden = true; settings.hidden = false; settings.setAttribute('aria-expanded', 'false'); settings.focus(); }
+    var reopened = false;
+    function close(value) {
+      update(value);
+      panel.hidden = true;
+      settings.hidden = false;
+      settings.setAttribute('aria-expanded', 'false');
+      // Keep the visitor at the current section when dismissing the first prompt.
+      if (reopened) settings.focus({ preventScroll: true });
+    }
     deny.addEventListener('click', function () { close('denied'); });
     allow.addEventListener('click', function () { close('granted'); });
-    settings.addEventListener('click', function () { panel.hidden = false; settings.hidden = true; settings.setAttribute('aria-expanded', 'true'); deny.focus(); });
+    settings.addEventListener('click', function () { reopened = true; panel.hidden = false; settings.hidden = true; settings.setAttribute('aria-expanded', 'true'); deny.focus(); });
     actions.appendChild(deny);
     actions.appendChild(allow);
     panel.appendChild(heading);

@@ -57,7 +57,8 @@ async function scenario(name) {
     assert.match(mac.querySelector('.download-requirement').textContent,/macOS 12.0 o posterior/);
     const direct=macInstaller.querySelector('a[href$=".pkg"]');
     assert.equal(direct.href,available?manifest.platforms.macos.url:`${bucket}/macos/v2.0.2/playworship-macos-installer-2.0.2.pkg`);
-    assert.equal(macInstaller.querySelector('.download-direct-heading small').textContent,available?'v2.4.2':'Alternativo · v2.0.2');
+    assert.doesNotMatch(macInstaller.textContent,/\d+\.\d+\.\d+/);
+    assert.equal(Boolean(d.querySelector('.download-fallback[role="status"]')), !available);
     assert.equal(macInstaller.querySelectorAll('a[href="https://testflight.apple.com/join/TsUWWH1r"]').length,1);
     assert.equal(d.querySelector('#descargas-ios .platform-download').href,store);
     assert.equal(d.querySelector('#descargas-windows .platform-download').href,microsoftStore);

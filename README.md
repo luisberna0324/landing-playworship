@@ -1,7 +1,6 @@
 # Play Worship — Landing (React + Vite + TypeScript)
 
-Landing estática de Play Worship portada a React. Mantiene el mismo HTML, CSS y assets
-que la versión vanilla; cada sección es ahora un componente React.
+Landing de PlayWorship con demostraciones integradas, descargas y planes Local y Cloud.
 
 ## Stack
 
@@ -9,17 +8,14 @@ Las tarjetas principales enlazan con las tiendas. Para los instaladores alternat
 `https://storage.googleapis.com/adoracion-studio-installers-20260516-28602/installers/latest.json`
 al cargar la página. El CI de la app lo actualiza tras publicar los instaladores
 firmados. Si el manifiesto no responde, las tiendas siguen disponibles y los instaladores
-alternativos se identifican con su versión de respaldo. En desarrollo, Vite sirve el manifiesto
+alternativos muestran una advertencia sin anunciar un número de versión. En desarrollo, Vite sirve el manifiesto
 por `/api/downloads/latest.json` para que funcione desde la LAN.
 
 - **Vite 5** — bundler / dev server
 - **React 18** + **TypeScript 5** (strict)
-- **ogl** — WebGL para el fondo Aurora del hero
 - **Firebase Hosting** — deploy estático (`dist/`)
 
-Los estilos siguen en un único CSS global (`src/styles/styles.css`) con las
-variables y la cascada originales; no hace falta Tailwind ni CSS Modules para
-mantener el look and feel.
+El diseño general se define en `src/styles/styles.css` y las paletas en `src/styles/themes.css`. Las demostraciones, descargas y preferencias de tema tienen estilos propios. Las páginas estáticas de precios y Android comparten `public/site-pages.css`.
 
 ## Estructura
 
@@ -39,12 +35,12 @@ landing-playworship/
     │   └── styles.css         # CSS global (variables, layout, componentes)
     ├── components/
     │   ├── Header.tsx         # sticky header + menú móvil
-    │   ├── Hero.tsx           # hero con CTA + dropdown + mockup
+    │   ├── Hero.tsx           # portada con el mezclador, descargas y planes
     │   ├── Aurora.tsx         # wrapper React del shader WebGL
     │   ├── Cinemagraph.tsx
     │   ├── MobileShowcase.tsx # captura de Android y enlaces a las tiendas
     │   ├── ProductCapture.tsx # capturas ampliables y grabaciones opcionales
-    │   ├── ScrollShowcase.tsx # biblioteca, setlist y secciones
+    │   ├── ScrollShowcase.tsx # guías de importación, ensayo y mezcla
     │   ├── ProductOverview.tsx # funciones con enlaces directos a las guías
     │   ├── Pricing.tsx        # planes + checkout overlay de Paddle
     │   ├── Faq.tsx            # accordion nativo <details>
@@ -63,7 +59,7 @@ landing-playworship/
 
 ## Estilo y centro de ayuda
 
-La propuesta de rediseño usa fondo carbón, texto claro y el verde de PlayWorship, con tipografía del sistema. El hero y el footer conservan el logo original mediante `BrandLogo`. El contenido se organiza en hero, tres beneficios, demo real, descargas, Local/Cloud y preguntas frecuentes. `PREVIEW.md` documenta la revisión y las comprobaciones pendientes.
+La portada y el pie usan el icono de PlayWorship mediante `BrandLogo`. La página presenta las funciones por tarea, sin anunciar versiones concretas. Los enlaces de tienda y las opciones de instalación conservan sus rutas de distribución. La compra de Cloud usa el checkout de Paddle.
 
 El [centro de ayuda](https://help.playworship.app) se mantiene de forma independiente en [playworship-help](https://github.com/luisberna0324/playworship-help), con sus propios temas claro, oscuro y sistema, guías y configuración de Firebase Hosting. No requiere compilar ni desplegar esta página principal.
 
@@ -120,7 +116,7 @@ ejecutar estas pruebas no hace ninguna de esas publicaciones.
 
 ## Capturas y videos de la landing
 
-La portada, el abanico, la vista móvil y las pestañas usan capturas de la aplicación
+La portada, la vista móvil y las pestañas usan capturas de la aplicación
 en `public/assets/captures/`. Para renovarlas, usa canciones de demostración sin
 datos personales. Comprueba las dimensiones en `ProductCapture.tsx`, los textos
 alternativos y la imagen de redes de `index.html`. Los enlaces a guías utilizan
@@ -132,10 +128,10 @@ H.264, 24 fps, ancho máximo de 1280 px sin ampliar el original, CRF 20,
 `preset slow`, `yuv420p`, `faststart` y sin audio. También genera un JPG de
 poster, tomado a los 3 segundos (o a mitad de los videos más cortos).
 
-«Ver demostración» abre las grabaciones sin audio de la vista previa de la 2.5.
+«Ver demo» reproduce la grabación sin audio en el lugar de la captura.
 La portada usa `transporte.mp4`, Setlists usa `navegacion.mp4` y Secciones usa
 `edicion.mp4`. Los tres archivos se sirven desde `public/assets/captures/` a 1280 × 720.
-El diálogo monta `ProductionVideo` solo bajo demanda y lo desmonta al cerrar.
+El botón monta `ProductionVideo` solo al pulsarlo. La reproducción usa controles nativos, se pausa al salir de pantalla y se desmonta al cambiar de pestaña de función.
 
 ```bash
 bash scripts/encode-demo-video.sh public/assets/video/mi-demo.mp4

@@ -1,28 +1,95 @@
-// Behavior checks in a DOM model; rendered contrast and layout require browser QA.
-const {JSDOM}=require(process.env.PLAYWORSHIP_QA_JSDOM||'jsdom');
-const fs=require('node:fs');const path=require('node:path');const assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'..');const html=fs.readFileSync(path.join(root,'dist/index.html'),'utf8');const script=html.match(/src="([^"]+\.js)"/)[1];const js=fs.readFileSync(path.join(root,'dist',script),'utf8');
-const dom=new JSDOM('<html><head><meta name="theme-color"></head><body><div id="root"></div></body></html>',{url:'https://preview.invalid',runScripts:'outside-only',pretendToBeVisual:true});const w=dom.window,d=w.document;
-w.HTMLCanvasElement.prototype.getContext=()=>null;
-let reduced=false,fine=true;const listeners=new Map();
-w.matchMedia=q=>({get matches(){return q.includes('reduced-motion')?reduced:q.includes('pointer: fine')?fine:false},addEventListener(t,fn){if(!listeners.has(q))listeners.set(q,new Set());listeners.get(q).add(fn)},removeEventListener(t,fn){listeners.get(q)?.delete(fn)}});
-w.fetch=async()=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(root,'dist/review-downloads.json'),'utf8'))});
-w.eval(html.match(/<script id="theme-init">([\s\S]*?)<\/script>/)[1]);w.eval(js);
-const checks=[];const wait=()=>new Promise(r=>setTimeout(r,35));const test=(name,fn)=>{fn();checks.push({name,result:'pass'})};
-(async()=>{for(let i=0;i<60&&!d.querySelector('.interactive-backdrop');i++)await wait();
- const trigger=d.querySelector('.theme-toggle');trigger.click();await wait();
- test('Theme menu offers explicit light, dark and system choices',()=>{assert.equal(trigger.getAttribute('aria-expanded'),'true');assert.deepEqual([...d.querySelectorAll('[role="menuitemradio"]')].map(e=>e.textContent.trim()),['Claro','Oscuro','Sistema']);});
- [...d.querySelectorAll('[role="menuitemradio"]')].find(e=>e.textContent.includes('Oscuro')).click();await wait();
- test('Selecting dark updates document, storage and returns focus',()=>{assert.equal(d.documentElement.dataset.theme,'dark');assert.equal(w.localStorage.getItem('playworship-theme'),'dark');assert.equal(d.activeElement===trigger,true);assert.equal(trigger.getAttribute('aria-expanded'),'false');});
- trigger.click();await wait();const menu=d.querySelector('.theme-menu');menu.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Home',bubbles:true}));await wait();
- test('Keyboard Home targets the first appearance choice',()=>assert.equal(d.activeElement.textContent.trim(),'Claro'));
- d.activeElement.click();await wait();test('Light choice updates document without changing product links',()=>{assert.equal(d.documentElement.dataset.theme,'light');assert.equal(d.querySelectorAll('a[href="https://testflight.apple.com/join/TsUWWH1r"]').length,3);});
- test('Six recognizable devices retain the existing platform family',()=>{assert.equal(d.querySelectorAll('.device-icon').length,6);assert.equal(d.querySelectorAll('.device-icon-phone').length,2);assert.equal(d.querySelectorAll('.device-icon-tablet').length,2);assert.equal(d.querySelectorAll('.device-icon-laptop').length,1);assert.equal(d.querySelectorAll('.device-icon-desktop').length,1);for(const x of d.querySelectorAll('.device-icon'))assert.equal(x.getAttribute('aria-hidden'),'true');});
- const hero=d.querySelector('.hero'),backdrop=d.querySelector('.interactive-backdrop');backdrop.getBoundingClientRect=()=>({left:0,top:0,width:1000,height:800});w.dispatchEvent(new w.Event('resize'));await wait();
- function pointer(x,y){const e=new w.Event('pointermove',{bubbles:true});Object.defineProperties(e,{clientX:{value:x},clientY:{value:y}});hero.dispatchEvent(e)}
- pointer(850,200);await wait();test('Fine pointer creates a local ASCII trail',()=>{assert.equal(backdrop.dataset.pointerX,'850.0');assert.equal(backdrop.dataset.pointerY,'200.0');assert.ok(Number(backdrop.dataset.trailParticles)>0);});
- test('No decorative pause controls remain; native media controls remain',()=>{assert.equal(d.querySelectorAll('.hero-background-toggle,.motion-toggle').length,0);for(const v of d.querySelectorAll('video'))assert.ok(v.controls);});
- fine=false;for(const [q,set]of listeners)if(q.includes('pointer: fine'))for(const fn of [...set])fn();pointer(700,300);await wait();test('Touch/coarse pointer disables the ASCII trail',()=>{assert.equal(backdrop.dataset.pointer,'disabled');assert.equal(backdrop.dataset.pointerX,'850.0');assert.equal(backdrop.dataset.trailParticles,'0');});
- reduced=true;for(const [q,set]of listeners)if(q.includes('reduced-motion'))for(const fn of [...set])fn();await wait();test('Reduced motion stops the field and opens the static fan',()=>{assert.equal(backdrop.dataset.motion,'reduced');assert.equal(d.querySelector('.workflow-section').dataset.progress,'1.000');});
- const result={type:'DOM behavior checks, not rendered browser evidence',checks};fs.writeFileSync(path.join(root,'qa/appearance-results.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));dom.window.close();
-})().catch(e=>{console.error(e);dom.window.close();process.exitCode=1});
+// DOM behavior only. Contrast and visual layout still require a browser.
+const { JSDOM } = require(process.env.PLAYWORSHIP_QA_JSDOM || 'jsdom');
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const dist = path.resolve(__dirname, '../dist');
+const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+const { window: w } = new JSDOM(html, {
+  url: 'https://preview.invalid', runScripts: 'outside-only', pretendToBeVisual: true,
+});
+const d = w.document;
+const system = Object.assign(new w.EventTarget(), { matches: false });
+w.matchMedia = query => query.includes('prefers-color-scheme') ? system : new w.EventTarget();
+w.fetch = async () => ({ ok: false, status: 503 });
+w.eval(d.querySelector('#theme-init').textContent);
+w.eval(fs.readFileSync(path.join(dist, d.querySelector('script[type="module"]').getAttribute('src')), 'utf8'));
+
+const checks = [];
+function test(name, fn) {
+  fn();
+  checks.push({ name, result: 'pass' });
+}
+const wait = () => new Promise(resolve => setTimeout(resolve, 30));
+const key = value => d.activeElement.dispatchEvent(new w.KeyboardEvent('keydown', { key: value, bubbles: true }));
+const links = () => [...d.querySelectorAll('a[href]')].map(a => a.getAttribute('href'));
+
+(async () => {
+  for (let i = 0; i < 60 && !d.querySelector('.theme-toggle'); i++) await wait();
+  const trigger = d.querySelector('.theme-toggle');
+  const originalLinks = links();
+  test('Product navigation, downloads and guide links have targets', () => {
+    for (const href of originalLinks.filter(href => href.startsWith('#')))
+      assert.ok(d.getElementById(href.slice(1)), href);
+    for (const href of ['#main', '#producto', '#demo', '#movil', '#descargas', '#precios'])
+      assert.ok(originalLinks.includes(href), href);
+    assert.equal(d.querySelectorAll('#producto a[href^="https://help.playworship.app/#"]').length, 3);
+    assert.equal(d.querySelectorAll('#descargas .platform-download').length, 4);
+  });
+  trigger.click();
+  await wait();
+  const choices = [...d.querySelectorAll('[role="menuitemradio"]')];
+  test('The theme menu focuses the selected system preference', () => {
+    assert.equal(trigger.getAttribute('aria-expanded'), 'true');
+    assert.equal(d.getElementById(trigger.getAttribute('aria-controls')).getAttribute('role'), 'menu');
+    assert.deepEqual(choices.map(item => item.textContent.trim()), ['Claro', 'Oscuro', 'Sistema']);
+    assert.equal(choices[2].getAttribute('aria-checked'), 'true');
+    assert.ok(d.activeElement === choices[2]);
+  });
+  choices[1].click();
+  await wait();
+  test('Dark mode persists, closes the menu and restores keyboard focus', () => {
+    assert.equal(d.documentElement.dataset.theme, 'dark');
+    assert.equal(w.localStorage.getItem('playworship-theme'), 'dark');
+    assert.equal(trigger.getAttribute('aria-expanded'), 'false');
+    assert.ok(d.activeElement === trigger);
+  });
+  trigger.click();
+  await wait();
+  key('Home');
+  await wait();
+  assert.equal(d.activeElement.textContent.trim(), 'Claro');
+  d.activeElement.click();
+  await wait();
+  system.matches = true;
+  system.dispatchEvent(new w.Event('change'));
+  test('Home selects light mode independently of the system color scheme', () => {
+    assert.equal(d.documentElement.dataset.theme, 'light');
+    assert.equal(w.localStorage.getItem('playworship-theme'), 'light');
+  });
+  key('ArrowUp');
+  await wait();
+  assert.equal(d.activeElement.textContent.trim(), 'Sistema');
+  d.activeElement.click();
+  await wait();
+  test('System mode follows changes without replacing links', () => {
+    assert.equal(w.localStorage.getItem('playworship-theme'), 'system');
+    assert.equal(d.documentElement.dataset.theme, 'dark');
+    system.matches = false;
+    system.dispatchEvent(new w.Event('change'));
+    assert.equal(d.documentElement.dataset.theme, 'light');
+    assert.deepEqual(links(), originalLinks);
+  });
+  trigger.click();
+  await wait();
+  key('Escape');
+  await wait();
+  test('Escape returns focus without changing the preference', () => {
+    assert.ok(d.activeElement === trigger);
+    assert.equal(trigger.getAttribute('aria-expanded'), 'false');
+    assert.equal(d.documentElement.dataset.themePreference, 'system');
+  });
+  const result = { type: 'DOM behavior checks, not rendered browser evidence', checks };
+  fs.writeFileSync(path.join(__dirname, 'appearance-results.json'), JSON.stringify(result, null, 2) + '\n');
+  console.log(JSON.stringify(result, null, 2));
+})().catch(error => { console.error(error); process.exitCode = 1; }).finally(() => w.close());

@@ -18,7 +18,6 @@ export function Downloads() {
   const { downloads, usingFallback } = useDownloads();
   const isWindows = typeof navigator !== 'undefined' && /\bWindows NT\b/i.test(navigator.userAgent);
   const windows32 = windows32BitDownloadUrl(downloads.version, downloads.platforms.windows.x86Url);
-  const directVersion = usingFallback ? 'Alternativo · v2.0.2' : `v${downloads.version}`;
   const [guide, setGuide] = useState<DesktopPlatform | null>(null);
   const guideTrigger = useRef<HTMLButtonElement | null>(null);
 
@@ -34,9 +33,9 @@ export function Downloads() {
   return <section className="downloads-section" id="descargas" aria-labelledby="downloads-title">
     <div className="container">
       <header className="section-intro download-heading">
-        <p className="eyebrow">ELIGE TU PLATAFORMA</p>
-        <h2 id="downloads-title">Tu próximo servicio <span>empieza aquí.</span></h2>
-        <p>Descarga PlayWorship gratis en tu equipo.</p>
+        <p className="eyebrow">Descargas</p>
+        <h2 id="downloads-title">Descarga PlayWorship gratis</h2>
+        <p>Elige tu dispositivo y empieza a tocar sin suscripción.</p>
       </header>
 
       <div className="download-grid">
@@ -63,12 +62,11 @@ export function Downloads() {
           <svg className="download-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" /></svg>
         </summary>
         <div className="download-options-content">
-          {usingFallback && <p className="download-fallback" role="status">No pudimos verificar la versión más reciente. Estos instaladores son enlaces alternativos; las tiendas siguen disponibles.</p>}
+          {usingFallback && <p className="download-fallback" role="status">No pudimos verificar los instaladores actuales. Puedes usar estos enlaces alternativos o descargar la app desde las tiendas.</p>}
           <div className="download-options-grid">
             {(['windows', 'macos'] as const).map(platform => <section className="download-installer" data-installer={platform} key={platform} aria-labelledby={`installer-title-${platform}`}>
               <div className="download-direct-heading">
                 <h3 id={`installer-title-${platform}`}>{platform === 'windows' ? 'Windows · .exe' : 'macOS · .pkg'}</h3>
-                <small>{directVersion}</small>
               </div>
               {platform === 'windows'
                 ? <div className="download-architecture">

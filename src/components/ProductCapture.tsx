@@ -1,9 +1,8 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { ProductionVideo } from './ProductionVideo';
 
 const sizes = {
   mezclador: [1920, 1080],
-  biblioteca: [1920, 1080],
   setlists: [1920, 1080],
   secciones: [1920, 1080],
   letras: [2900, 728],
@@ -11,53 +10,48 @@ const sizes = {
   movil: [1920, 1080],
 } as const;
 
-type Capture = keyof typeof sizes;
-
-export function CaptureImage({ name, alt }: { name: Capture; alt: string }) {
-  const [width, height] = sizes[name];
-  return <img src={`/assets/captures/${name}.webp`} width={width} height={height}
-    alt={alt} loading={name === 'mezclador' ? 'eager' : 'lazy'} decoding="async" />;
-}
+const durations = { transporte: '0:08', navegacion: '0:08', edicion: '0:07' };
 
 interface ProductCaptureProps {
-  name: Capture;
+  name: keyof typeof sizes;
   alt: string;
   caption: string;
   className: string;
-  clip?: 'transporte' | 'navegacion' | 'edicion' | null;
+  clip?: keyof typeof durations | null;
 }
 
-/** Load the recording only when someone asks to watch this workflow. */
 export function ProductCapture({ name, alt, caption, className, clip }: ProductCaptureProps) {
-  const videoCaptionId = `clip-caption-${name}`;
-  const dialog = useRef<HTMLDialogElement>(null);
   const [showVideo, setShowVideo] = useState(false);
+  const captionId = `clip-caption-${name}`;
+  const [width, height] = sizes[name];
+  const poster = `/assets/captures/${name}.webp`;
+  const image = <img src={poster} width={width} height={height} alt={alt}
+    loading={name === 'mezclador' ? 'eager' : 'lazy'} decoding="async" />;
+  const enlarge = <a className="capture-link" href={poster} target="_blank" rel="noopener noreferrer">
+    {clip ? 'Ampliar imagen ↗' : image}
+    <span className="sr-only">{clip ? ' de ' + caption : 'Ampliar imagen'} en otra pestaña</span>
+  </a>;
 
   return <figure className={`product-capture ${className}`}>
-    <a className="capture-link" href={`/assets/captures/${name}.webp`} target="_blank" rel="noopener noreferrer">
-      <CaptureImage name={name} alt={alt} />
-      <span className="sr-only">Ampliar captura en otra pestaña</span>
-    </a>
-    {clip && <dialog ref={dialog} className="recording-dialog" aria-labelledby={videoCaptionId} onClose={() => setShowVideo(false)}>
-      <header>
-        <span id={videoCaptionId}>{caption} · Sin audio</span>
-        <button type="button" onClick={() => dialog.current?.close()}>Cerrar</button>
-      </header>
-      <div className="demo-video-window">
-        {showVideo && <ProductionVideo source={`/assets/captures/${clip}.mp4`} poster={`/assets/captures/${name}.webp`}
-          className="feature-demo-video" width={1280} height={720} id={`clip-${name}`}
-          label={caption} describedBy={videoCaptionId} />}
-      </div>
-    </dialog>}
-    <figcaption>
-      <span>{caption}</span>
-      {clip && <button type="button" className="recording-link" aria-haspopup="dialog" aria-label={`Ver demostración de ${caption}`}
-        onClick={() => { setShowVideo(true); dialog.current?.showModal(); }}>
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-          <path d="M2 1v10l9-5z" />
-        </svg>
-        Ver demostración
-      </button>}
+    <div className="capture-frame">
+      {!clip ? enlarge : showVideo
+        ? <ProductionVideo source={`/assets/captures/${clip}.mp4`} poster={poster}
+            className="feature-demo-video" id={`clip-${name}`} label={caption} describedBy={captionId} />
+        : <button type="button" className="recording-link"
+            aria-label={`Reproducir demostración de ${caption}, sin audio`}
+            onClick={() => setShowVideo(true)}>
+            {image}
+            <span className="play-chip">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                <path d="M4 2.7c0-1 .8-1.4 1.7-.9l10 6.2q1.5 1 0 2l-10 6.2C4.8 16.7 4 16.3 4 15.3Z" />
+              </svg>
+              Ver demo <span>{durations[clip]}</span>
+            </span>
+          </button>}
+    </div>
+    <figcaption id={captionId}>
+      <span>{caption}{clip && ' · Sin audio'}</span>
+      {clip && enlarge}
     </figcaption>
   </figure>;
 }

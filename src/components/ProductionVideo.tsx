@@ -1,7 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { attachProductionVideo } from './productionVideoPlayback';
-
-const SOURCE = '/assets/captures/transporte.mp4';
 
 type ProductionVideoProps = {
   source?: string;
@@ -9,67 +7,45 @@ type ProductionVideoProps = {
   id?: string;
   width?: number;
   height?: number;
+  className?: string;
   label?: string;
   describedBy?: string;
-  className?: string;
 };
 
+const usePlaybackEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
+/** Mounted only by a play button. Start within the click for mobile and reduced motion. */
 export function ProductionVideo({
-  source = SOURCE,
+  source = '/assets/captures/transporte.mp4',
   poster = '/assets/captures/mezclador.webp',
   id = 'hero-production-video',
   width = 1280,
   height = 720,
+  className = 'hero-demo-video',
   label = 'Reproducción de una canción en PlayWorship, sin audio',
   describedBy = 'hero-demo-caption',
-  className = 'hero-demo-video',
-}: ProductionVideoProps = {}) {
+}: ProductionVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const playbackRef = useRef<ReturnType<typeof attachProductionVideo>>();
-  const [fallback, setFallback] = useState({ source, visible: false });
-  const showFallback = fallback.source === source && fallback.visible;
+  const [failed, setFailed] = useState(false);
 
-  useEffect(() => {
+  usePlaybackEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    setFallback({ source, visible: false });
-    const playback = attachProductionVideo(video, {
-      source,
-      onFallbackChange: visible => setFallback({ source, visible }),
-    });
-    playbackRef.current = playback;
-    return () => {
-      playback.destroy();
-      playbackRef.current = undefined;
-    };
+    const playback = attachProductionVideo(video, { source });
+    playback.playManually();
+    video.focus({ preventScroll: true });
+    return () => playback.destroy();
   }, [source]);
 
   return <>
-    <video
-      key={source}
-      ref={videoRef}
-      id={id}
-      className={className}
-      width={width}
-      height={height}
-      controls
-      muted
-      playsInline
-      preload="none"
-      poster={poster}
-      aria-label={label}
-      aria-describedby={describedBy || undefined}
-    >
+    <video ref={videoRef} id={id} className={className} width={width} height={height}
+      controls muted playsInline preload="none" poster={poster}
+      aria-label={label} aria-describedby={describedBy}
+      onError={() => setFailed(true)} onPlaying={() => setFailed(false)}>
       Tu navegador no puede reproducir este video. <a href={source}>Abrir el video de PlayWorship</a>.
     </video>
-    {showFallback && <button
-      type="button"
-      className="hero-video-play btn-secondary"
-      aria-controls={id}
-      onClick={() => {
-        playbackRef.current?.playManually();
-        videoRef.current?.focus();
-      }}
-    >Reproducir demo</button>}
+    {failed && <p className="clip-error" role="status">
+      No se pudo reproducir la demo. <a href={source}>Abrir el video</a>
+    </p>}
   </>;
 }

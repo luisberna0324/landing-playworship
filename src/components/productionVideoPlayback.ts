@@ -1,6 +1,6 @@
 type PlaybackOptions = {
   source: string;
-  onFallbackChange: (visible: boolean) => void;
+  onFallbackChange?: (visible: boolean) => void;
 };
 
 const playbackOwners = new WeakMap<HTMLVideoElement, object>();
@@ -30,7 +30,7 @@ export function attachProductionVideo(video: HTMLVideoElement, { source, onFallb
   video.autoplay = false;
 
   const publish = () => {
-    if (!disposed) onFallbackChange(video.paused && (reduced || blocked || userPaused || finished));
+    if (!disposed) onFallbackChange?.(video.paused && (reduced || blocked || userPaused || finished));
   };
   const pauseForEnvironment = () => {
     request += 1;

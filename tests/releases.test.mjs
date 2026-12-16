@@ -64,7 +64,8 @@ test('direct installers, beta and guides stay in one collapsed section outside t
   assert.match(options, /href="[^"]+\.exe" class="download-file">64 bits/);
   assert.doesNotMatch(options, /32 bits/);
   assert.match(options, /href="[^"]+\.pkg" class="download-file"/);
-  assert.match(options, /Alternativo · v2\.0\.2/);
+  assert.match(options, /class="download-fallback" role="status">[^<]+/);
+  assert.doesNotMatch(options.replace(/<[^>]*>/g, ''), /\d+\.\d+\.\d+/);
   assert.match(options, /href="https:\/\/testflight\.apple\.com\/join\/TsUWWH1r"/);
   assert.equal((options.match(/class="installation-guide-toggle"/g) || []).length, 2);
   assert.ok(html.indexOf('class="download-options"') > html.lastIndexOf('</article>'));

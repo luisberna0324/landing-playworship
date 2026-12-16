@@ -1,21 +1,108 @@
-// Local behavior checks only. Browser pixel/motion validation is a separate stage.
-const {JSDOM}=require(process.env.PLAYWORSHIP_QA_JSDOM || 'jsdom');
-const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'..');const index=fs.readFileSync(path.join(root,'dist/index.html'),'utf8');const js=fs.readFileSync(path.join(root,'dist',index.match(/src="([^"]+\.js)"/)[1]),'utf8');
-const sleep=()=>new Promise(r=>setTimeout(r,30));async function ready(fn){for(let i=0;i<100;i++){if(fn())return;await sleep();}throw new Error('Timed out');}
-async function instance(reduced=false){
- const dom=new JSDOM('<html><body><div id="root"></div></body></html>',{url:'https://preview.invalid',runScripts:'outside-only',pretendToBeVisual:true});const w=dom.window;
- let sectionTop=w.innerHeight*.9;
- const rect=w.HTMLElement.prototype.getBoundingClientRect;
- w.HTMLElement.prototype.getBoundingClientRect=function(){return this.classList.contains('workflow-section')?{top:sectionTop,left:0,right:1000,bottom:sectionTop+700,width:1000,height:700}:rect.call(this);};
- w.matchMedia=q=>({matches:reduced&&q.includes('prefers-reduced-motion'),addEventListener(){},removeEventListener(){}});w.HTMLCanvasElement.prototype.getContext=()=>null;w.fetch=async()=>({ok:false,status:503});w.eval(js);
- await ready(()=>w.document.querySelector('.workflow-section')?.dataset.progress);
- return {dom,w,d:w.document,setTop:y=>{sectionTop=y;w.dispatchEvent(new w.Event('scroll'));}};
+// Exercise the built page with simulated playback. No network or browser required.
+const { JSDOM } = require(process.env.PLAYWORSHIP_QA_JSDOM || 'jsdom');
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const dist = path.resolve(__dirname, '../dist');
+const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+const wait = () => new Promise(resolve => setTimeout(resolve, 30));
+const tests = [];
+function test(name, fn) {
+  fn();
+  tests.push({ name, result: 'pass' });
 }
-(async()=>{const tests=[];let x=await instance();let section=x.d.querySelector('.workflow-section');
- assert.equal(section.dataset.progress,'0.000');tests.push('Scroll fan starts stacked at progress0');x.setTop(-x.w.innerHeight*.4);await ready(()=>section.dataset.progress==='1.000');tests.push('Scroll fan reaches open progress1 at the end of its range');
- assert.equal(x.d.querySelectorAll('.stack-window').length,3);assert.equal(x.d.querySelectorAll('.orbit-section').length,0);tests.push('Three real-image layers remain without a separate orbit section');
- assert.equal(x.d.querySelectorAll('.motion-toggle,.hero-background-toggle').length,0);tests.push('Decorative pause controls removed as requested');x.dom.window.close();
- x=await instance(true);assert.equal(x.d.querySelector('.workflow-section').dataset.progress,'1.000');tests.push('Reduced-motion preference shows the fan fully open without scroll movement');x.dom.window.close();
- const result={type:'Local motion behavior checks, not rendered animation evidence',tests:tests.map(name=>({name,result:'pass'}))};fs.writeFileSync(path.join(root,'qa/motion-results.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
-})().catch(e=>{console.error(e.message);process.exit(1)});
+
+async function scenario(reduced) {
+  const { window: w } = new JSDOM(html, {
+    url: 'https://preview.invalid', runScripts: 'outside-only', pretendToBeVisual: true,
+  });
+  const d = w.document;
+  const mode = reduced ? 'Reduced motion' : 'Default motion';
+  const motion = Object.assign(new w.EventTarget(), { matches: reduced });
+  w.matchMedia = query => query.includes('prefers-reduced-motion') ? motion : new w.EventTarget();
+  w.fetch = async () => ({ ok: false, status: 503 });
+  let loads = 0, plays = 0;
+  const media = w.HTMLMediaElement.prototype;
+  // jsdom does not treat a native video as focusable even with controls.
+  let focusRequested;
+  media.focus = function () { focusRequested = this; };
+  const playing = new WeakSet();
+  Object.defineProperty(media, 'paused', { get() { return !playing.has(this); } });
+  media.load = () => { loads++; };
+  media.play = async function () {
+    plays++;
+    playing.add(this);
+    this.dispatchEvent(new w.Event('play'));
+  };
+  media.pause = function () {
+    if (playing.delete(this)) this.dispatchEvent(new w.Event('pause'));
+  };
+  function setHidden(hidden) {
+    Object.defineProperty(d, 'hidden', { configurable: true, value: hidden });
+    d.dispatchEvent(new w.Event('visibilitychange'));
+  }
+
+  try {
+    w.eval(fs.readFileSync(path.join(dist, d.querySelector('script[type="module"]').getAttribute('src')), 'utf8'));
+    for (let i = 0; i < 60 && !d.querySelector('.recording-link'); i++) await wait();
+    w.dispatchEvent(new w.Event('scroll'));
+    await wait();
+    test(mode + ' keeps demos idle until requested', () => {
+      assert.equal(d.querySelector('video'), null);
+      assert.equal(loads, 0);
+      assert.equal(plays, 0);
+      assert.ok(d.querySelector('.hero-visual button.recording-link img'));
+      assert.ok(d.querySelector('#demo button.recording-link img'));
+    });
+    if (reduced) test('Reduced motion exposes content and disables smooth scrolling and transitions', () => {
+      assert.equal(d.querySelector('.reveal:not(.is-visible)'), null);
+      const cssFile = d.querySelector('link[rel="stylesheet"]').getAttribute('href');
+      const css = fs.readFileSync(path.join(dist, cssFile), 'utf8');
+      assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?scroll-behavior:\s*auto[\s\S]*?animation:\s*none[\s\S]*?transition:\s*none/);
+    });
+    d.querySelector('#demo button.recording-link').click();
+    await wait();
+    const video = d.querySelector('#demo video');
+    test(mode + ' starts one inline demo after one click and requests focus', () => {
+      assert.ok(video.controls && video.muted && video.hasAttribute('playsinline'));
+      assert.ok(focusRequested === video);
+      assert.equal(loads, 1);
+      assert.equal(plays, 1);
+      assert.equal(video.paused, false);
+    });
+    setHidden(true);
+    assert.equal(video.paused, true);
+    setHidden(false);
+    await wait();
+    test(mode + ' pauses on page hide and respects the motion preference on return', () => {
+      assert.equal(video.paused, reduced);
+      assert.equal(plays, reduced ? 1 : 2);
+      assert.equal(loads, 1);
+    });
+    if (!reduced) test('Switching to reduced motion pauses an active demo', () => {
+      motion.matches = true;
+      motion.dispatchEvent(new w.Event('change'));
+      assert.equal(video.paused, true);
+    });
+    const tab = d.querySelector('#demo-tab-setlists');
+    tab.focus();
+    tab.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await wait();
+    test(mode + ' changing tabs removes the old recording and focuses the next tab', () => {
+      assert.equal(d.activeElement.id, 'demo-tab-secciones');
+      assert.equal(video.isConnected, false);
+      assert.equal(d.querySelector('video'), null);
+      assert.equal(loads, 1);
+    });
+  } finally {
+    w.close();
+  }
+}
+
+(async () => {
+  await scenario(false);
+  await scenario(true);
+  const result = { type: 'DOM checks with simulated media, not rendered playback', tests };
+  fs.writeFileSync(path.join(__dirname, 'motion-results.json'), JSON.stringify(result, null, 2) + '\n');
+  console.log(JSON.stringify(result, null, 2));
+})().catch(error => { console.error(error); process.exitCode = 1; });
