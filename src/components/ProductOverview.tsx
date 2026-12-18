@@ -14,7 +14,7 @@ const DEMOS = [
     id: 'secciones', tab: 'Secciones', guide: 'secciones-marcadores', link: 'Editar las secciones',
     title: 'Anticipa cada entrada.',
     description: 'Marca versos, coros y conteos en el escritorio. Con una pista de guía compatible, usa «Detectar secciones» y escucha las sugerencias antes de confirmarlas.',
-    caption: 'Secciones en escritorio', alt: 'Secciones delimitadas por colores en la forma de onda, encima del mezclador',
+    caption: 'Secciones en escritorio', alt: 'Coro en reproducción entre bloques de colores con controles para saltar, repetir y silenciar',
     clip: 'edicion',
   },
   {
@@ -31,12 +31,39 @@ const DEMOS = [
     caption: 'Configuración de salidas', alt: 'Pantalla de Ruteo con Click en mono por el canal 1 y Cues por el canal 2',
     clip: null,
   },
+  {
+    id: 'preparar', tab: 'Mezcla', beta: true,
+    title: '¿Quién toca hoy?',
+    description: 'En «Preparar mezcla», marca los instrumentos que tocan en vivo. Puedes silenciar la guitarra grabada o dejarla de fondo en una canción o en todo el setlist.',
+    caption: 'Preparar mezcla en el setlist', alt: 'Panel de preparación con la batería silenciada y el piano y la guitarra eléctrica de fondo',
+    next: 'equilibrio', link: 'Ver cómo equilibrar las canciones', clip: null,
+  },
+  {
+    id: 'equilibrio', tab: 'Niveles', beta: true,
+    title: 'Reduce los saltos de volumen.',
+    description: 'En «Equilibrar canciones», deja que la app proponga un nivel común o elige una canción de referencia. Escucha los cambios antes de aplicarlos. El clic y la guía mantienen su volumen.',
+    caption: 'Equilibrar canciones', alt: 'Barras de nivel del setlist con el ajuste de volumen propuesto para cada canción',
+    next: 'ecualizador', link: 'Ver el ecualizador', clip: null,
+  },
+  {
+    id: 'ecualizador', tab: 'Ecualizador', beta: true,
+    title: 'Afina el sonido de cada pista.',
+    description: 'Pulsa el nombre de una pista para abrir su ecualizador. Mientras escuchas, observa el espectro y mueve los puntos de la curva para ajustar graves, medios y agudos.',
+    caption: 'Ecualizador por pista', alt: 'Curva de ecualización y espectro del bajo sobre los canales del mezclador',
+    guide: 'mezclador-automatizacion/ecualizador', link: 'Aprender a ecualizar una pista', clip: null,
+  },
 ] as const;
 
 export function ProductOverview() {
   const [selected, setSelected] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const demo = DEMOS[selected];
+  const selectTab = (index: number) => {
+    const tab = tabs.current[index];
+    if (!tab) return;
+    setSelected(index);
+    tab.focus();
+  };
 
   return <section className="demo-section feature-demos" id="demo" aria-labelledby="demo-title">
     <div className="container">
@@ -46,17 +73,23 @@ export function ProductOverview() {
       </div>
       <div className="demo-tabs" role="tablist" aria-label="Funciones de PlayWorship" onKeyDown={event => {
         const next = event.key === 'ArrowRight' ? (selected + 1) % DEMOS.length : event.key === 'ArrowLeft' ? (selected + DEMOS.length - 1) % DEMOS.length : event.key === 'Home' ? 0 : event.key === 'End' ? DEMOS.length - 1 : null;
-        if (next !== null) { event.preventDefault(); setSelected(next); tabs.current[next]?.focus(); }
+        if (next !== null) { event.preventDefault(); selectTab(next); }
       }}>
         {DEMOS.map((item, index) => <button key={item.id} ref={element => { tabs.current[index] = element; }} id={`demo-tab-${item.id}`} type="button" role="tab" aria-selected={selected === index} aria-controls="feature-demo-panel" tabIndex={selected === index ? 0 : -1} onClick={() => setSelected(index)}>{item.tab}</button>)}
       </div>
       <div id="feature-demo-panel" role="tabpanel" aria-labelledby={`demo-tab-${demo.id}`} tabIndex={0}>
         <div className="feature-demo-heading">
+          {'beta' in demo && <p className="eyebrow">En beta</p>}
           <h3>{demo.title}</h3>
           <div>
             <p>{demo.description}</p>
             <div className="feature-guides">
-              <a className="text-link" href={`https://help.playworship.app/#${demo.guide}`}>{demo.link} <span aria-hidden="true">→</span></a>
+              {'next' in demo
+                ? <button type="button" className="text-link" aria-controls="feature-demo-panel"
+                    onClick={() => selectTab(DEMOS.findIndex(item => item.id === demo.next))}>
+                    {demo.link} <span aria-hidden="true">→</span>
+                  </button>
+                : <a className="text-link" href={`https://help.playworship.app/#${demo.guide}`}>{demo.link} <span aria-hidden="true">→</span></a>}
               {demo.id === 'letras' && <a className="text-link" href="https://help.playworship.app/#freeshow">Conectar FreeShow <span aria-hidden="true">→</span></a>}
             </div>
           </div>

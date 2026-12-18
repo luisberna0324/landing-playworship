@@ -120,7 +120,17 @@ La portada, la vista móvil y las pestañas usan capturas de la aplicación
 en `public/assets/captures/`. Para renovarlas, usa canciones de demostración sin
 datos personales. Comprueba las dimensiones en `ProductCapture.tsx`, los textos
 alternativos y la imagen de redes de `index.html`. Los enlaces a guías utilizan
-los identificadores de artículo de `playworship-help/src/content.ts`.
+los identificadores de artículo y sección de `playworship-help/src/content.ts`.
+
+En **Funciones**, las pestañas **Mezcla**, **Niveles** y **Ecualizador** muestran
+las capturas `preparar.webp`, `equilibrio.webp` y `ecualizador.webp`. Para pantallas
+pequeñas se usan las variantes `-movil.webp`, verticales en las dos primeras y
+horizontal en la tercera. El enlace para ampliar abre siempre la imagen visible.
+El rótulo «En beta» identifica estas vistas hasta verificar su
+disponibilidad en las tiendas.
+Tras renovar las imágenes, compila y ejecuta `node qa/check-motion.cjs` con
+`PLAYWORSHIP_QA_JSDOM` si necesitas indicar la ruta a jsdom. La prueba recorre
+las tres pestañas y comprueba los archivos, el foco y el enlace a la guía.
 
 Para las demostraciones de la app usamos MP4 en lugar de GIF: mantiene el texto
 nítido y descarga mucho menos. El preset está en `scripts/encode-demo-video.sh`:

@@ -13,9 +13,9 @@ const workflows = [
   },
   {
     icon: 'M5 4v3m0 4v9m7-16v9m0 4v3m7-16v5m0 4v7M2 9h6m1 6h6m1-4h6',
-    title: 'Guarda tu mezcla',
-    text: 'Silencia la guitarra si la tocas en vivo. Al volver a la canción, recuperas los niveles y silencios.',
-    guide: 'mezclador-automatizacion',
+    title: 'Mezcla por canal',
+    text: 'Ajusta el volumen de cada pista o escúchala por separado. Al volver a la canción, recuperas los niveles y silencios.',
+    guide: 'mezclador-automatizacion/controles-mezcla',
   },
 ];
 

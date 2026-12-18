@@ -94,6 +94,26 @@ async function scenario(reduced) {
       assert.equal(d.querySelector('video'), null);
       assert.equal(loads, 1);
     });
+    const panel = d.querySelector('#feature-demo-panel');
+    d.querySelector('#demo-tab-preparar').click();
+    for (const id of ['preparar', 'equilibrio', 'ecualizador']) {
+      await wait();
+      test(mode + ' shows the ' + id + ' beta capture without loading a video', () => {
+        const active = 'demo-tab-' + id;
+        assert.equal(panel.getAttribute('aria-labelledby'), active);
+        assert.equal(d.querySelector('#demo [aria-selected="true"]').id, active);
+        if (id !== 'preparar') assert.equal(d.activeElement.id, active);
+        assert.equal(panel.querySelector('.eyebrow').textContent, 'En beta');
+        const image = panel.querySelector('img');
+        assert.equal(image.getAttribute('src'), '/assets/captures/' + id + '.webp');
+        assert.ok(image.alt && fs.existsSync(path.join(dist, image.getAttribute('src'))));
+        assert.equal(panel.querySelector('video'), null);
+        assert.equal(loads, 1);
+      });
+      if (id !== 'ecualizador') panel.querySelector('.feature-guides button').click();
+    }
+    assert.equal(panel.querySelector('.feature-guides a').href,
+      'https://help.playworship.app/#mezclador-automatizacion/ecualizador');
   } finally {
     w.close();
   }

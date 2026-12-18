@@ -101,17 +101,23 @@ const delay=()=>new Promise(r=>setTimeout(r,30));
    ['secciones','secciones-marcadores','edicion.mp4'],
    ['letras','holyrics',null],
    ['ruteo','audio-ruteo',null],
+   ['preparar',null,null],
+   ['equilibrio',null,null],
+   ['ecualizador','mezclador-automatizacion/ecualizador',null],
  ]) {
   const button=d.querySelector('#demo-tab-'+tab);
   button.click(); await delay();
-  test(tab+' selects its capture and help guide',()=>{
+  test(tab+' selects its capture and next action',()=>{
    const panel=d.getElementById('feature-demo-panel');
    const photo=panel.querySelector('img');
    assert.equal(panel.querySelector('video'),null,'A tab change must unload the previous demo');
    checkReleaseCopy(panel);
    assert.equal(button.getAttribute('aria-selected'),'true');
    assert.equal(panel.getAttribute('aria-labelledby'),button.id);
-   assert.equal(panel.querySelector('.text-link').href,'https://help.playworship.app/#'+guide);
+   if (guide) assert.equal(panel.querySelector('.text-link').href,'https://help.playworship.app/#'+guide);
+   else assert.ok(panel.querySelector('button.text-link[aria-controls="feature-demo-panel"]'));
+   const mobile=panel.querySelector('picture source');
+   if(mobile) assert.ok(fs.existsSync(path.join(root,'dist',mobile.getAttribute('srcset'))));
    if(tab==='letras')assert.ok(panel.querySelector('a[href="https://help.playworship.app/#freeshow"]'));
    assert.equal(photo.getAttribute('src'),'/assets/captures/'+tab+'.webp');
    assert.ok(photo.alt && fs.existsSync(path.join(root,'dist',photo.getAttribute('src'))));
@@ -120,7 +126,7 @@ const delay=()=>new Promise(r=>setTimeout(r,30));
   });
   if (clip) await checkRecording('.feature-demo-figure',clip);
  }
- for(const [key,tab] of [['Home','setlists'],['End','ruteo']]){
+ for(const [key,tab] of [['Home','setlists'],['End','ecualizador']]){
   d.querySelector('.demo-tabs').dispatchEvent(new w.KeyboardEvent('keydown',{key,bubbles:true}));await delay();
   test('Keyboard '+key+' selects '+tab,()=>assert.equal(d.querySelector('#demo-tab-'+tab).getAttribute('aria-selected'),'true'));
  }
