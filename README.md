@@ -122,12 +122,9 @@ datos personales. Comprueba las dimensiones en `ProductCapture.tsx`, los textos
 alternativos y la imagen de redes de `index.html`. Los enlaces a guías utilizan
 los identificadores de artículo y sección de `playworship-help/src/content.ts`.
 
-En **Funciones**, las pestañas **Mezcla**, **Niveles** y **Ecualizador** muestran
-las capturas `preparar.webp`, `equilibrio.webp` y `ecualizador.webp`. Para pantallas
-pequeñas se usan las variantes `-movil.webp`, verticales en las dos primeras y
-horizontal en la tercera. El enlace para ampliar abre siempre la imagen visible.
-El rótulo «En beta» identifica estas vistas hasta verificar su
-disponibilidad en las tiendas.
+En **Funciones**, las pestañas **Reproducción** y **Tempo** muestran
+los paneles de la app compartidos con las guías de ayuda. **Ecualizador**
+conserva la captura móvil y la indicación de beta hasta verificar su disponibilidad.
 Tras renovar las imágenes, compila y ejecuta `node qa/check-motion.cjs` con
 `PLAYWORSHIP_QA_JSDOM` si necesitas indicar la ruta a jsdom. La prueba recorre
 las tres pestañas y comprueba los archivos, el foco y el enlace a la guía.

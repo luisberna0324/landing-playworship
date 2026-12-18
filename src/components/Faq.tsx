@@ -35,7 +35,6 @@ const ITEMS: FaqItem[] = [
     answer: <p>
       Sí. Los volúmenes y silencios de cada canción quedan guardados en tu dispositivo. Con PlayCloud puedes{' '}
       <a href="https://help.playworship.app/#versiones-ajustes">publicar una versión de esos ajustes</a> y aplicarla en otro equipo.
-      La función en beta «Preparar mezcla» guarda sus cambios solo en el setlist local, sin modificar la mezcla original de la canción.
     </p>
   },
   {

@@ -32,18 +32,16 @@ const DEMOS = [
     clip: null,
   },
   {
-    id: 'preparar', tab: 'Mezcla', beta: true,
-    title: '¿Quién toca hoy?',
-    description: 'En «Preparar mezcla», marca los instrumentos que tocan en vivo. Puedes silenciar la guitarra grabada o dejarla de fondo en una canción o en todo el setlist.',
-    caption: 'Preparar mezcla en el setlist', alt: 'Panel de preparación con la batería silenciada y el piano y la guitarra eléctrica de fondo',
-    next: 'equilibrio', link: 'Ver cómo equilibrar las canciones', clip: null,
+    id: 'reproduccion', tab: 'Reproducción', guide: 'reproduccion/ventana-fade', link: 'Ajustar el tramo de reproducción',
+    title: 'Empieza y termina donde quieras.',
+    description: 'Pulsa el reloj y elige el inicio y el final de la canción. Ajusta la duración del fundido y comprueba en qué momento empieza a bajar el volumen.',
+    caption: 'Inicio, fin y fundido final', alt: 'Panel de reproducción con un fundido de un segundo desde 00:29', clip: null,
   },
   {
-    id: 'equilibrio', tab: 'Niveles', beta: true,
-    title: 'Reduce los saltos de volumen.',
-    description: 'En «Equilibrar canciones», deja que la app proponga un nivel común o elige una canción de referencia. Escucha los cambios antes de aplicarlos. El clic y la guía mantienen su volumen.',
-    caption: 'Equilibrar canciones', alt: 'Barras de nivel del setlist con el ajuste de volumen propuesto para cada canción',
-    next: 'ecualizador', link: 'Ver el ecualizador', clip: null,
+    id: 'tempo', tab: 'Tempo', guide: 'tono-tempo/tempo', link: 'Cambiar el tempo y el compás',
+    title: 'Sigue el pulso de tu banda.',
+    description: 'Marca el ritmo con TAP o escribe los BPM. El tempo original queda a la vista y puedes recuperarlo con Restaurar sin cambiar el compás.',
+    caption: 'Tempo y compás', alt: 'Tempo ajustado a 127.5 BPM y opción para restaurar los 120 BPM originales', clip: null,
   },
   {
     id: 'ecualizador', tab: 'Ecualizador', beta: true,
@@ -84,12 +82,7 @@ export function ProductOverview() {
           <div>
             <p>{demo.description}</p>
             <div className="feature-guides">
-              {'next' in demo
-                ? <button type="button" className="text-link" aria-controls="feature-demo-panel"
-                    onClick={() => selectTab(DEMOS.findIndex(item => item.id === demo.next))}>
-                    {demo.link} <span aria-hidden="true">→</span>
-                  </button>
-                : <a className="text-link" href={`https://help.playworship.app/#${demo.guide}`}>{demo.link} <span aria-hidden="true">→</span></a>}
+              <a className="text-link" href={`https://help.playworship.app/#${demo.guide}`}>{demo.link} <span aria-hidden="true">→</span></a>
               {demo.id === 'letras' && <a className="text-link" href="https://help.playworship.app/#freeshow">Conectar FreeShow <span aria-hidden="true">→</span></a>}
             </div>
           </div>

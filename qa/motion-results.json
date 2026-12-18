@@ -1,24 +1,84 @@
 {
-  "type": "Local motion behavior checks, not rendered animation evidence",
+  "type": "DOM checks with simulated media, not rendered playback",
   "tests": [
     {
-      "name": "Scroll fan starts stacked at progress0",
+      "name": "Default motion keeps demos idle until requested",
       "result": "pass"
     },
     {
-      "name": "Scroll fan reaches open progress1 at the end of its range",
+      "name": "Default motion starts one inline demo after one click and requests focus",
       "result": "pass"
     },
     {
-      "name": "Three real-image layers and three orbit tracks present",
+      "name": "Default motion pauses on page hide and respects the motion preference on return",
       "result": "pass"
     },
     {
-      "name": "Decorative pause controls removed as requested",
+      "name": "Switching to reduced motion pauses an active demo",
       "result": "pass"
     },
     {
-      "name": "Reduced-motion preference shows the fan fully open without scroll movement",
+      "name": "Default motion changing tabs removes the old recording and focuses the next tab",
+      "result": "pass"
+    },
+    {
+      "name": "Default motion shows the letras capture without loading a video",
+      "result": "pass"
+    },
+    {
+      "name": "Default motion shows the ruteo capture without loading a video",
+      "result": "pass"
+    },
+    {
+      "name": "Default motion shows the reproduccion capture without loading a video",
+      "result": "pass"
+    },
+    {
+      "name": "Default motion shows the tempo capture without loading a video",
+      "result": "pass"
+    },
+    {
+      "name": "Default motion shows the ecualizador capture without loading a video",
+      "result": "pass"
+    },
+    {
+      "name": "Reduced motion keeps demos idle until requested",
+      "result": "pass"
+    },
+    {
+      "name": "Reduced motion exposes content and disables smooth scrolling and transitions",
+      "result": "pass"
+    },
+    {
+      "name": "Reduced motion starts one inline demo after one click and requests focus",
+      "result": "pass"
+    },
+    {
+      "name": "Reduced motion pauses on page hide and respects the motion preference on return",
+      "result": "pass"
+    },
+    {
+      "name": "Reduced motion changing tabs removes the old recording and focuses the next tab",
+      "result": "pass"
+    },
+    {
+      "name": "Reduced motion shows the letras capture without loading a video",
+      "result": "pass"
+    },
+    {
+      "name": "Reduced motion shows the ruteo capture without loading a video",
+      "result": "pass"
+    },
+    {
+      "name": "Reduced motion shows the reproduccion capture without loading a video",
+      "result": "pass"
+    },
+    {
+      "name": "Reduced motion shows the tempo capture without loading a video",
+      "result": "pass"
+    },
+    {
+      "name": "Reduced motion shows the ecualizador capture without loading a video",
       "result": "pass"
     }
   ]

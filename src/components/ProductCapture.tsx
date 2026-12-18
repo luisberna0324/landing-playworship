@@ -7,16 +7,14 @@ const sizes = {
   secciones: [1920, 1080],
   letras: [2900, 728],
   ruteo: [1152, 760],
-  preparar: [1920, 1080],
-  equilibrio: [1920, 1080],
+  reproduccion: [656, 460],
+  tempo: [656, 632],
   ecualizador: [1920, 1080],
   movil: [1920, 1080],
 } as const;
 
 const durations = { transporte: '0:08', navegacion: '0:08', edicion: '0:07' };
 const mobileCaptures: Partial<Record<keyof typeof sizes, 'portrait' | 'landscape'>> = {
-  preparar: 'portrait',
-  equilibrio: 'portrait',
   ecualizador: 'landscape',
 };
 
@@ -33,7 +31,7 @@ export function ProductCapture({ name, alt, caption, className, clip }: ProductC
   const [preview, setPreview] = useState('');
   const captionId = `clip-caption-${name}`;
   const [width, height] = sizes[name];
-  const poster = `/assets/captures/${name}.webp`;
+  const poster = `/assets/captures/${name}${name === "tempo" || name === "reproduccion" ? "-panel.png" : ".webp"}`;
   const mobile = mobileCaptures[name];
   const portrait = mobile === 'portrait';
   const image = <picture>
