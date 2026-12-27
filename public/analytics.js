@@ -16,6 +16,48 @@
   function cleanUrl(value) {
     try { var url = new URL(value); return url.origin + url.pathname; } catch (_) { return ''; }
   }
+  // Keep attribution in memory. Never forward arbitrary query values or click IDs.
+  function campaign() {
+    var query = new URL(location.href).searchParams;
+    var source = (query.get('utm_source') || '').toLowerCase();
+    var medium = (query.get('utm_medium') || '').toLowerCase();
+    var name = (query.get('utm_campaign') || '').toLowerCase();
+    if (!/^(facebook|instagram|tiktok|youtube|google|bing|whatsapp|telegram|newsletter|playworship)$/.test(source) ||
+        !/^(social|organic_social|paid_social|cpc|organic|email|referral|video|qr)$/.test(medium)) return {};
+    var tags = { campaign_source: source, campaign_medium: medium };
+    if (/^pw_[a-z][a-z0-9_-]{0,38}$/.test(name)) tags.campaign_name = name;
+    return tags;
+  }
+  function originLabel(tags) {
+    if (tags.campaign_source) return tags.campaign_source;
+    if (!document.referrer) return 'direct_or_unknown';
+    var host;
+    try { host = new URL(document.referrer).hostname; } catch (_) { return 'direct_or_unknown'; }
+    if (/(^|\.)google\.(com|[a-z]{2}|com?\.[a-z]{2})$/.test(host)) return 'google';
+    if (host === 'youtu.be') return 'youtube';
+    var ref = host.match(/(?:^|\.)(facebook|instagram|tiktok|youtube|bing|whatsapp)\.com$/);
+    if (ref) return ref[1];
+    if (/(^|\.)playworship\.app$/.test(host)) return 'internal';
+    return 'other_referral';
+  }
+  function trackDownload(event) {
+    if (!loaded || blocked || choice !== 'granted' || event.defaultPrevented ||
+        event.button !== (event.type === 'auxclick' ? 1 : 0)) return;
+    var link = event.target.closest && event.target.closest('a[data-download][href]');
+    if (!link) return;
+    var destination = link.dataset.download;
+    if (!/^(microsoft_store|mac_app_store|google_play|app_store|windows_x64|windows_x86|macos_pkg|testflight)$/.test(destination)) return;
+    gtag('event', 'download_click', {
+      send_to: id,
+      download_destination: destination,
+      download_origin: originLabel(tags),
+      page_location: cleanUrl(location.href),
+      page_referrer: cleanUrl(document.referrer)
+    });
+  }
+  var tags = {};
+  document.addEventListener('click', trackDownload);
+  document.addEventListener('auxclick', trackDownload);
   function eraseCookies() {
     document.cookie.split(';').forEach(function (item) {
       var name = item.split('=')[0].trim();
@@ -35,7 +77,8 @@
     if (loaded) return;
     loaded = true;
     gtag('js', new Date());
-    gtag('config', id, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: cleanUrl(location.href), page_referrer: cleanUrl(document.referrer), page_title: 'PlayWorship' });
+    tags = campaign();
+    gtag('config', id, Object.assign({}, tags, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: cleanUrl(location.href), page_referrer: cleanUrl(document.referrer), page_title: 'PlayWorship' }));
     gtag('event', 'page_view', { page_location: cleanUrl(location.href), page_referrer: cleanUrl(document.referrer), page_title: 'PlayWorship' });
     var script = document.createElement('script');
     script.async = true;
@@ -67,7 +110,7 @@
     title.textContent = 'Usamos cookies';
     heading.appendChild(title);
     var text = document.createElement('p');
-    text.textContent = 'Puedes aceptar o rechazar las cookies opcionales que usamos para analizar las visitas. Consulta nuestra ';
+    text.textContent = 'Puedes aceptar o rechazar las cookies opcionales que usamos para analizar las visitas y los clics de descarga. Consulta nuestra ';
     var link = document.createElement('a');
     link.href = '/legal/privacidad.html';
     link.textContent = 'Política de privacidad';

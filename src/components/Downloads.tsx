@@ -8,10 +8,10 @@ import './Downloads.css';
 
 const TESTFLIGHT_URL = 'https://testflight.apple.com/join/TsUWWH1r';
 const SYSTEMS = [
-  { key: 'windows', name: 'Windows', detail: 'Windows 10 y 11', notes: 'Windows', store: { name: 'Microsoft Store', url: MICROSOFT_STORE_URL } },
-  { key: 'macos', name: 'macOS', detail: 'macOS 12.0 o posterior', notes: 'macOS', store: { name: 'Mac App Store', url: APP_STORE_URL } },
-  { key: 'android', name: 'Android', detail: 'Teléfono y tableta', notes: 'Android', store: { name: 'Google Play', url: GOOGLE_PLAY_URL } },
-  { key: 'ios', name: 'iOS', detail: 'iPhone y iPad', notes: 'iPhone y iPad', store: { name: 'App Store', url: APP_STORE_URL } },
+  { key: 'windows', destination: 'microsoft_store', name: 'Windows', detail: 'Windows 10 y 11', notes: 'Windows', store: { name: 'Microsoft Store', url: MICROSOFT_STORE_URL } },
+  { key: 'macos', destination: 'mac_app_store', name: 'macOS', detail: 'macOS 12.0 o posterior', notes: 'macOS', store: { name: 'Mac App Store', url: APP_STORE_URL } },
+  { key: 'android', destination: 'google_play', name: 'Android', detail: 'Teléfono y tableta', notes: 'Android', store: { name: 'Google Play', url: GOOGLE_PLAY_URL } },
+  { key: 'ios', destination: 'app_store', name: 'iOS', detail: 'iPhone y iPad', notes: 'iPhone y iPad', store: { name: 'App Store', url: APP_STORE_URL } },
 ] as const;
 
 export function Downloads() {
@@ -46,7 +46,7 @@ export function Downloads() {
           </div>
           <p className="download-requirement">{system.detail}</p>
           <div className="download-actions">
-            <a className="platform-download" href={system.store.url} target="_blank" rel="noopener noreferrer">
+            <a className="platform-download" data-download={system.destination} href={system.store.url} target="_blank" rel="noopener noreferrer">
               <span><span className="sr-only">Descargar en </span>{system.store.name}<span className="sr-only"> para {system.notes} (abre otra pestaña)</span></span>
             </a>
             <ReleaseNotesLink platform={system.notes} />
@@ -70,13 +70,13 @@ export function Downloads() {
               </div>
               {platform === 'windows'
                 ? <div className="download-architecture">
-                  <a href={downloads.platforms.windows.url} className="download-file">64 bits<span className="sr-only"> para Windows</span></a>
-                  {windows32 && <a href={windows32} className="download-file">32 bits<span className="sr-only"> para Windows</span></a>}
+                  <a data-download="windows_x64" href={downloads.platforms.windows.url} className="download-file">64 bits<span className="sr-only"> para Windows</span></a>
+                  {windows32 && <a data-download="windows_x86" href={windows32} className="download-file">32 bits<span className="sr-only"> para Windows</span></a>}
                 </div>
-                : <a href={downloads.platforms.macos.url} className="download-file">Descargar .pkg<span className="sr-only"> para macOS</span></a>}
+                : <a data-download="macos_pkg" href={downloads.platforms.macos.url} className="download-file">Descargar .pkg<span className="sr-only"> para macOS</span></a>}
               <div className="download-installer-links">
-                {platform === 'windows' && isWindows && <a className="download-extra" href={MICROSOFT_STORE_DEEP_LINK}>Abrir en la app de Microsoft Store</a>}
-                {platform === 'macos' && <a className="download-extra" href={TESTFLIGHT_URL} target="_blank" rel="noopener noreferrer">Probar beta en TestFlight<span className="sr-only"> (abre otra pestaña)</span></a>}
+                {platform === 'windows' && isWindows && <a className="download-extra" data-download="microsoft_store" href={MICROSOFT_STORE_DEEP_LINK}>Abrir en la app de Microsoft Store</a>}
+                {platform === 'macos' && <a className="download-extra" data-download="testflight" href={TESTFLIGHT_URL} target="_blank" rel="noopener noreferrer">Probar beta en TestFlight<span className="sr-only"> (abre otra pestaña)</span></a>}
                 <button type="button" className="installation-guide-toggle"
                   aria-expanded={guide === platform} aria-controls={installationGuideId(platform)}
                   onClick={event => {
