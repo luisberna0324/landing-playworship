@@ -71,6 +71,7 @@ test('campaign takes priority and no raw query is sent', () => {
 });
 test('ignore unrelated, cancelled and duplicate mouse events', () => {
   const ui = run({ saved: 'granted', referrer: 'https://l.facebook.com/', query: 'utm_source=secret&utm_medium=email' });
+  assert.equal(download(run({saved:'granted'}), 'android_apk')[0].download_destination, 'android_apk');
   assert.equal(download(ui, 'unknown').length, 0);
   assert.equal(download(ui, 'app_store', {defaultPrevented:true}).length, 0);
   assert.equal(download(ui, 'app_store', {type:'auxclick',button:2}).length, 0);

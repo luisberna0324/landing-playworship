@@ -46,7 +46,7 @@
     var link = event.target.closest && event.target.closest('a[data-download][href]');
     if (!link) return;
     var destination = link.dataset.download;
-    if (!/^(microsoft_store|mac_app_store|google_play|app_store|windows_x64|windows_x86|macos_pkg|testflight)$/.test(destination)) return;
+    if (!/^(microsoft_store|mac_app_store|google_play|app_store|windows_x64|windows_x86|macos_pkg|android_apk|testflight)$/.test(destination)) return;
     gtag('event', 'download_click', {
       send_to: id,
       download_destination: destination,

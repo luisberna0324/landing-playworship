@@ -15,6 +15,7 @@ type PlatformDownload = {
 type DownloadManifest = {
   version: string;
   platforms: {
+    android?: PlatformDownload & { architecture?: string };
     macos: PlatformDownload;
     windows: PlatformDownload & { x86Url?: string };
   };
@@ -52,6 +53,14 @@ function isValidDownload(platform: unknown): platform is PlatformDownload {
   if (!platform || typeof platform !== 'object') return false;
   const item = platform as PlatformDownload;
   return typeof item.available === 'boolean' && (!item.available || isInstallerUrl(item.url));
+}
+
+export function androidApkUrl({ version, platforms }: DownloadManifest) {
+  const apk = platforms.android;
+  if (apk?.available !== true || apk.format !== 'apk' || apk.architecture !== 'arm64'
+      || !/^\d+\.\d+\.\d+$/.test(version)) return undefined;
+  const expected = `https://storage.googleapis.com/adoracion-studio-installers-20260516-28602/installers/android/v${version}/playworship-android-${version}-arm64.apk`;
+  return apk.url === expected ? apk.url : undefined;
 }
 
 export function windows32BitDownloadUrl(version: string, value: unknown): string | undefined {

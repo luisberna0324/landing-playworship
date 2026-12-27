@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useDownloads, windows32BitDownloadUrl } from '../hooks/useDownloads';
+import { androidApkUrl, useDownloads, windows32BitDownloadUrl } from '../hooks/useDownloads';
 import { PlatformIcon } from './PlatformIcon';
 import { ReleaseNotesLink } from './ReleaseNotesLink';
 import { InstallationGuide, installationGuideId, type DesktopPlatform } from './InstallationGuide';
@@ -17,6 +17,7 @@ const SYSTEMS = [
 export function Downloads() {
   const { downloads, usingFallback } = useDownloads();
   const isWindows = typeof navigator !== 'undefined' && /\bWindows NT\b/i.test(navigator.userAgent);
+  const apk = androidApkUrl(downloads);
   const windows32 = windows32BitDownloadUrl(downloads.version, downloads.platforms.windows.x86Url);
   const [guide, setGuide] = useState<DesktopPlatform | null>(null);
   const guideTrigger = useRef<HTMLButtonElement | null>(null);
@@ -53,6 +54,14 @@ export function Downloads() {
           </div>
         </article>)}
       </div>
+
+      {apk && <div className="download-apk" id="descargas-apk">
+        <div>
+          <h3>¿Android sin Google Play?</h3>
+          <p>Android 10 o posterior · ARM64 · Versión {downloads.version}</p>
+        </div>
+        <a data-download="android_apk" href={apk} className="download-file">Descargar APK</a>
+      </div>}
 
       <details className="download-options" onToggle={event => {
         if (!event.currentTarget.open) setGuide(null);

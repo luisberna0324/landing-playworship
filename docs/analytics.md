@@ -38,7 +38,7 @@ Un clic no acredita que se haya descargado, instalado ni abierto la app.
 
 Los botones identifican app_store (iPhone/iPad), mac_app_store, google_play,
 microsoft_store (incluye abrir la tienda nativa), windows_x64, windows_x86,
-macos_pkg o testflight. El filtro de Google Play no incluye apuntarse a la beta.
+macos_pkg, android_apk o testflight. El filtro de Google Play no incluye apuntarse a la beta.
 
 Usar etiquetas en los enlaces nuevos, antes del fragmento. Ejemplos:
 
