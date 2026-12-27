@@ -55,19 +55,11 @@ export function Downloads() {
         </article>)}
       </div>
 
-      {apk && <div className="download-apk" id="descargas-apk">
-        <div>
-          <h3>¿Android sin Google Play?</h3>
-          <p>Android 10 o posterior · ARM64 · Versión {downloads.version}</p>
-        </div>
-        <a data-download="android_apk" href={apk} className="download-file">Descargar APK</a>
-      </div>}
-
       <details className="download-options" onToggle={event => {
         if (!event.currentTarget.open) setGuide(null);
       }}>
         <summary>
-          <span>Otras opciones de instalación<small>Instaladores de escritorio y beta para Mac</small></span>
+          <span>Otras opciones de instalación<small>{apk ? 'APK para Android, instaladores de escritorio y beta para Mac' : 'Instaladores de escritorio y beta para Mac'}</small></span>
           <svg className="download-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" /></svg>
         </summary>
         <div className="download-options-content">
@@ -94,6 +86,13 @@ export function Downloads() {
                   }}>Guía de instalación<span className="sr-only"> para {platform === 'windows' ? 'Windows' : 'macOS'}</span></button>
               </div>
             </section>)}
+            {apk && <section className="download-installer" id="descargas-apk" data-installer="android" aria-labelledby="installer-title-android">
+              <div className="download-direct-heading">
+                <h3 id="installer-title-android">Android · .apk</h3>
+              </div>
+              <a data-download="android_apk" href={apk} className="download-file">Descargar APK</a>
+              <p className="download-apk-detail">Para dispositivos sin Google Play.<br />Android 10 o posterior · ARM64 · Versión {downloads.version}</p>
+            </section>}
           </div>
           <div className="download-guides">
             <InstallationGuide platform="windows" open={guide === 'windows'} onClose={closeGuide} />

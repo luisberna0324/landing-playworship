@@ -64,13 +64,7 @@
 .download-card .platform-release-notes svg { display: none; }
 .download-card .platform-release-notes:hover { color: var(--text); }
 
-.download-apk { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 20px; padding: 16px 22px; background: var(--download-options-bg); border: 1px solid var(--download-rule); border-radius: 12px; }
-.download-apk h3 { font-size: 1rem; color: var(--download-ink); }
-.download-apk p { margin-top: 4px; font-size: .875rem; color: var(--download-muted); }
-.download-apk a { flex: none; }
-@media (max-width: 560px) {
-  .download-apk { flex-direction: column; align-items: stretch; text-align: center; padding: 16px; }
-}
+.download-apk-detail { margin-top: 14px; font-size: .875rem; color: var(--download-muted); }
 .download-options { margin-top: 22px; border: 1px solid var(--download-rule); border-radius: 12px; background: var(--download-options-bg); }
 .download-options > summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; padding: 15px 22px; list-style: none; cursor: pointer; color: var(--download-ink); font-size: .875rem; font-weight: 600; }
 .download-options > summary::-webkit-details-marker { display: none; }
@@ -79,7 +73,7 @@
 .download-chevron { flex: none; width: 20px; height: 20px; transition: transform .18s; }
 .download-options[open] > summary .download-chevron { transform: rotate(180deg); }
 .download-options-content { padding: 22px; border-top: 1px solid var(--download-rule); }
-.download-options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; }
+.download-options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 28px; }
 .download-installer { min-width: 0; }
 .download-direct-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 12px; margin-bottom: 14px; }
 .download-direct-heading h3 { color: var(--text); font-size: 1rem; font-weight: 550; }
